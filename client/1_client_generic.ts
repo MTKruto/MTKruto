@@ -2518,6 +2518,24 @@ export abstract class ClientGeneric {
   abstract hideMemberList(chatId: ID): Promise<void>;
 
   /**
+   * Invite multiple users to a bot. User-only.
+   *
+   * @method ch
+   * @param botId The identifier of the bot.
+   * @param userIds The identifiers of the users to invite.
+   */
+  abstract inviteUsersToBot(botId: ID, userIds: ID[]): Promise<void>;
+
+  /**
+   * Invite a single user to a bot. User-only.
+   *
+   * @method ch
+   * @param botId The identifier of the bot.
+   * @param userId The identifier of the user to invite.
+   */
+  abstract inviteUserToBot(botId: ID, userId: ID): Promise<void>;
+
+  /**
    * Join a chat. User-only.
    *
    * @method ch
