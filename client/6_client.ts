@@ -4459,6 +4459,28 @@ export class Client<C extends Context = Context> extends Composer<C> implements 
   }
 
   /**
+   * Invite multiple users to a bot. User-only.
+   *
+   * @method ch
+   * @param botId The identifier of the bot.
+   * @param userIds The identifiers of the users to invite.
+   */
+  async inviteUsersToBot(botId: ID, userIds: ID[]): Promise<void> {
+    return await this.#chatManager.inviteUsersToBot(botId, userIds);
+  }
+
+  /**
+   * Invite a single user to a bot. User-only.
+   *
+   * @method ch
+   * @param botId The identifier of the bot.
+   * @param userId The identifier of the user to invite.
+   */
+  async inviteUserToBot(botId: ID, userId: ID): Promise<void> {
+    return await this.#chatManager.inviteUserToBot(botId, userId);
+  }
+
+  /**
    * Join a chat. User-only.
    *
    * @method ch

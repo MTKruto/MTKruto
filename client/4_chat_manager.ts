@@ -730,4 +730,20 @@ export class ChatManager implements UpdateProcessor<ChatManagerUpdate, true> {
     const result = await this.#c.invoke({ _: "account.getNotifySettings", peer: { _: "inputNotifyPeer", peer } });
     return constructNotificationSettings(result);
   }
+
+  async #inviteUsersToBot(botId: ID, userIds: ID[]) {
+    const bot = await this.#c.getInputUser(botId);
+    const users = await Promise.all(userIds.map(this.#c.getInputUser));
+    await this.#c.invoke({ _: "messages.inviteUsersToBot", bot, users });
+  }
+
+  async inviteUsersToBot(botId: ID, userIds: ID[]) {
+    this.#c.storage.assertUser("inviteUsersToBot");
+    await this.#inviteUsersToBot(botId, userIds);
+  }
+
+  async inviteUserToBot(botId: ID, userId: ID) {
+    this.#c.storage.assertUser("inviteUserToBot");
+    await this.#inviteUsersToBot(botId, [userId]);
+  }
 }
