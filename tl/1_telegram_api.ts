@@ -934,6 +934,7 @@ export interface communityFull {
   about: string;
   chat_photo: Photo;
   linked_peers: Array<CommunityPeer>;
+  notify_settings?: PeerNotifySettings;
   admins_count?: number;
   kicked_count?: number;
   peer_link_requests_pending?: number;
@@ -1818,6 +1819,7 @@ export interface messageActionGramTransfer {
   peer_address: string;
   transaction_id: string;
   comment?: string;
+  onramp_provider_name?: string;
 }
 
 /** https://core.telegram.org/constructor/messageActionWalletTonConnectRequest */
@@ -1835,6 +1837,32 @@ export interface messageActionWalletTonConnectRequest {
 /** https://core.telegram.org/constructor/messageActionNoPaidMessagesTokenUsed */
 export interface messageActionNoPaidMessagesTokenUsed {
   _: "messageActionNoPaidMessagesTokenUsed";
+}
+
+/** https://core.telegram.org/constructor/messageActionStarGiftOnchainOffer */
+export interface messageActionStarGiftOnchainOffer {
+  _: "messageActionStarGiftOnchainOffer";
+  accepted?: true;
+  declined?: true;
+  cancelled?: true;
+  expired?: true;
+  settled?: true;
+  buyer?: true;
+  cancelling?: true;
+  offer_id: bigint;
+  gift: StarGift;
+  amount: bigint;
+  fee_bps: number;
+  expires_at: number;
+  offer_address: string;
+  buyer_refund?: bigint;
+  fine?: bigint;
+}
+
+/** https://core.telegram.org/constructor/messageActionBotInvite */
+export interface messageActionBotInvite {
+  _: "messageActionBotInvite";
+  inviter_id: bigint;
 }
 
 /** https://core.telegram.org/constructor/dialog */
@@ -2095,6 +2123,8 @@ export interface peerSettings {
   phone_country?: string;
   name_change_date?: number;
   photo_change_date?: number;
+  bot_inviter_id?: bigint;
+  bot_owner_id?: bigint;
 }
 
 /** https://core.telegram.org/constructor/wallPaper */
@@ -2298,6 +2328,7 @@ export interface contacts_blockedSlice {
 /** https://core.telegram.org/constructor/messages.dialogs */
 export interface messages_dialogs {
   _: "messages.dialogs";
+  topics?: Array<ForumTopic>;
   dialogs: Array<Dialog>;
   messages: Array<Message>;
   chats: Array<Chat>;
@@ -2308,6 +2339,7 @@ export interface messages_dialogs {
 export interface messages_dialogsSlice {
   _: "messages.dialogsSlice";
   count: number;
+  topics?: Array<ForumTopic>;
   dialogs: Array<Dialog>;
   messages: Array<Message>;
   chats: Array<Chat>;
@@ -2681,6 +2713,8 @@ export interface updateChannelTooLong {
   _: "updateChannelTooLong";
   channel_id: bigint;
   pts?: number;
+  last_msg_id?: number;
+  last_msg_date?: number;
 }
 
 /** https://core.telegram.org/constructor/updateChannel */
@@ -3878,6 +3912,7 @@ export interface updates_differenceEmpty {
 /** https://core.telegram.org/constructor/updates.difference */
 export interface updates_difference {
   _: "updates.difference";
+  topics?: Array<ForumTopic>;
   new_messages: Array<Message>;
   new_encrypted_messages: Array<EncryptedMessage>;
   other_updates: Array<Update>;
@@ -3889,6 +3924,7 @@ export interface updates_difference {
 /** https://core.telegram.org/constructor/updates.differenceSlice */
 export interface updates_differenceSlice {
   _: "updates.differenceSlice";
+  topics?: Array<ForumTopic>;
   new_messages: Array<Message>;
   new_encrypted_messages: Array<EncryptedMessage>;
   other_updates: Array<Update>;
@@ -5476,6 +5512,7 @@ export interface updates_channelDifferenceTooLong {
   _: "updates.channelDifferenceTooLong";
   final?: true;
   timeout?: number;
+  topics?: Array<ForumTopic>;
   dialog: Dialog;
   messages: Array<Message>;
   chats: Array<Chat>;
@@ -5488,6 +5525,7 @@ export interface updates_channelDifference {
   final?: true;
   pts: number;
   timeout?: number;
+  topics?: Array<ForumTopic>;
   new_messages: Array<Message>;
   other_updates: Array<Update>;
   chats: Array<Chat>;
@@ -6124,6 +6162,7 @@ export interface inlineBotSwitchPM {
 /** https://core.telegram.org/constructor/messages.peerDialogs */
 export interface messages_peerDialogs {
   _: "messages.peerDialogs";
+  topics?: Array<ForumTopic>;
   dialogs: Array<Dialog>;
   messages: Array<Message>;
   chats: Array<Chat>;
@@ -6218,6 +6257,7 @@ export interface contacts_topPeersDisabled {
 export interface draftMessageEmpty {
   _: "draftMessageEmpty";
   date?: number;
+  ai_style?: InputAiComposeStyle;
 }
 
 /** https://core.telegram.org/constructor/draftMessage */
@@ -6233,6 +6273,7 @@ export interface draftMessage {
   effect?: bigint;
   suggested_post?: SuggestedPost;
   rich_message?: RichMessage;
+  ai_style?: InputAiComposeStyle;
 }
 
 /** https://core.telegram.org/constructor/messages.featuredStickersNotModified */
@@ -6860,6 +6901,7 @@ export interface inputPageBlockMap {
 /** https://core.telegram.org/constructor/pageBlockBlockquoteBlocks */
 export interface pageBlockBlockquoteBlocks {
   _: "pageBlockBlockquoteBlocks";
+  collapsed?: true;
   blocks: Array<PageBlock>;
   caption: RichText;
 }
@@ -10498,6 +10540,7 @@ export interface forumTopic {
 export interface messages_forumTopics {
   _: "messages.forumTopics";
   order_by_create_date?: true;
+  top_icons?: Array<bigint>;
   count: number;
   topics: Array<ForumTopic>;
   messages: Array<Message>;
@@ -12192,6 +12235,11 @@ export interface starGiftUnique {
   theme_available?: true;
   burned?: true;
   crafted?: true;
+  onchain_sale?: true;
+  fixed_sale?: true;
+  my_sale?: true;
+  offer_min_amount?: bigint;
+  fee_bps?: number;
   id: bigint;
   gift_id: bigint;
   title: string;
@@ -13777,6 +13825,12 @@ export interface walletTransactionPeerTelegramGift {
   own_profile?: true;
 }
 
+/** https://core.telegram.org/constructor/walletTransactionPeerOnchainGift */
+export interface walletTransactionPeerOnchainGift {
+  _: "walletTransactionPeerOnchainGift";
+  action: WalletOnchainGiftAction;
+}
+
 /** https://core.telegram.org/constructor/walletTransaction */
 export interface walletTransaction {
   _: "walletTransaction";
@@ -13785,6 +13839,7 @@ export interface walletTransaction {
   failed?: true;
   key_change?: true;
   comment_encrypted?: true;
+  suspected_spam?: true;
   id: string;
   amount: bigint;
   fee: bigint;
@@ -14101,6 +14156,137 @@ export interface messages_widgetPublicData {
   hash: bigint;
   data: string;
   period: number;
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionBuy */
+export interface walletOnchainGiftActionBuy {
+  _: "walletOnchainGiftActionBuy";
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionDelist */
+export interface walletOnchainGiftActionDelist {
+  _: "walletOnchainGiftActionDelist";
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionChangePrice */
+export interface walletOnchainGiftActionChangePrice {
+  _: "walletOnchainGiftActionChangePrice";
+  old_price?: bigint;
+  new_price: bigint;
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionOfferCreate */
+export interface walletOnchainGiftActionOfferCreate {
+  _: "walletOnchainGiftActionOfferCreate";
+  offer_address: string;
+  counterparty_address?: string;
+  price: bigint;
+  amount: bigint;
+  service_fee: bigint;
+  expires_at?: number;
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionOfferAccept */
+export interface walletOnchainGiftActionOfferAccept {
+  _: "walletOnchainGiftActionOfferAccept";
+  buyer?: true;
+  offer_address: string;
+  counterparty_address: string;
+  price: bigint;
+  service_fee: bigint;
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionOfferCancel */
+export interface walletOnchainGiftActionOfferCancel {
+  _: "walletOnchainGiftActionOfferCancel";
+  offer_address: string;
+  counterparty_address?: string;
+  price?: bigint;
+  refund_amount: bigint;
+  fine?: bigint;
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionOfferDecline */
+export interface walletOnchainGiftActionOfferDecline {
+  _: "walletOnchainGiftActionOfferDecline";
+  offer_address: string;
+  counterparty_address?: string;
+  price?: bigint;
+  refund_amount: bigint;
+}
+
+/** https://core.telegram.org/constructor/walletOnchainGiftActionOfferExpire */
+export interface walletOnchainGiftActionOfferExpire {
+  _: "walletOnchainGiftActionOfferExpire";
+  offer_address: string;
+  counterparty_address?: string;
+  price?: bigint;
+  refund_amount: bigint;
+}
+
+/** https://core.telegram.org/constructor/payments.starGiftOnchainSalePayload */
+export interface payments_starGiftOnchainSalePayload {
+  _: "payments.starGiftOnchainSalePayload";
+  gasless_available?: true;
+  nft_address: string;
+  amount: bigint;
+  payload: Uint8Array<ArrayBuffer>;
+}
+
+/** https://core.telegram.org/constructor/payments.starGiftOnchainFixedSalePayload */
+export interface payments_starGiftOnchainFixedSalePayload {
+  _: "payments.starGiftOnchainFixedSalePayload";
+  sale_address: string;
+  messages: Array<payments_StarGiftOnchainOfferTxMessage>;
+  gasless_messages?: Array<payments_StarGiftOnchainOfferTxMessage>;
+}
+
+/** https://core.telegram.org/constructor/payments.starGiftOnchainOfferTxInitState */
+export interface payments_starGiftOnchainOfferTxInitState {
+  _: "payments.starGiftOnchainOfferTxInitState";
+  code: Uint8Array<ArrayBuffer>;
+  data: Uint8Array<ArrayBuffer>;
+}
+
+/** https://core.telegram.org/constructor/payments.starGiftOnchainOfferTxMessage */
+export interface payments_starGiftOnchainOfferTxMessage {
+  _: "payments.starGiftOnchainOfferTxMessage";
+  destination: string;
+  value: bigint;
+  mode: number;
+  body: Uint8Array<ArrayBuffer>;
+  init_state?: payments_StarGiftOnchainOfferTxInitState;
+}
+
+/** https://core.telegram.org/constructor/payments.starGiftOnchainOfferTx */
+export interface payments_starGiftOnchainOfferTx {
+  _: "payments.starGiftOnchainOfferTx";
+  offer_id: bigint;
+  offer_address: string;
+  expires_at: number;
+  message: payments_StarGiftOnchainOfferTxMessage;
+  gasless_message?: payments_StarGiftOnchainOfferTxMessage;
+  rent_budget?: bigint;
+  execution_allowance?: bigint;
+  forward_amount?: bigint;
+  fine?: bigint;
+}
+
+/** https://core.telegram.org/constructor/inputAiComposeStyle */
+export interface inputAiComposeStyle {
+  _: "inputAiComposeStyle";
+  emojify?: true;
+  proofread?: true;
+  tone?: InputAiComposeTone;
+  to_lang?: string;
+}
+
+/** https://core.telegram.org/constructor/transcriptionModel */
+export interface transcriptionModel {
+  _: "transcriptionModel";
+  document: Document;
+  languages: Array<string>;
+  version: number;
 }
 
 /** https://core.telegram.org/method/invokeWithBusinessConnectionPrefix */
@@ -17887,6 +18073,8 @@ export interface messages_getForumTopics {
   _: "messages.getForumTopics";
   peer: InputPeer;
   q?: string;
+  icon_emoji_id?: bigint;
+  closed?: boolean;
   offset_date: number;
   offset_id: number;
   offset_topic: number;
@@ -18232,6 +18420,21 @@ export interface messages_getTranscriptionLangs {
   _: "messages.getTranscriptionLangs";
   peer?: InputPeer;
   [R]?: Array<string>;
+}
+
+/** https://core.telegram.org/method/messages.inviteUsersToBot */
+export interface messages_inviteUsersToBot {
+  _: "messages.inviteUsersToBot";
+  bot: InputUser;
+  users: Array<InputUser>;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/messages.getTranscriptionModels */
+export interface messages_getTranscriptionModels {
+  _: "messages.getTranscriptionModels";
+  version: number;
+  [R]?: Array<TranscriptionModel>;
 }
 
 /** https://core.telegram.org/method/updates.getState */
@@ -19375,6 +19578,28 @@ export interface bots_removeUsername {
   [R]?: boolean;
 }
 
+/** https://core.telegram.org/method/bots.setBotSettings */
+export interface bots_setBotSettings {
+  _: "bots.setBotSettings";
+  bot?: InputUser;
+  inline_mode?: boolean;
+  inline_placeholder?: string;
+  inline_geo?: boolean;
+  inline_feedback?: number;
+  nochats?: boolean;
+  chat_history?: boolean;
+  business?: boolean;
+  can_manage_bots?: boolean;
+  guestchat?: boolean;
+  guard?: boolean;
+  forum_view?: boolean;
+  forum_can_manage_topics?: boolean;
+  forum_sidebar?: boolean;
+  bot_to_bot_communication_mode?: boolean;
+  callback_mode?: string;
+  [R]?: User;
+}
+
 /** https://core.telegram.org/method/payments.getPaymentForm */
 export interface payments_getPaymentForm {
   _: "payments.getPaymentForm";
@@ -19783,6 +20008,8 @@ export interface payments_getResaleStarGifts {
   sort_by_num?: true;
   for_craft?: true;
   stars_only?: true;
+  ton_only?: true;
+  fragment_only?: true;
   attributes_hash?: bigint;
   gift_id: bigint;
   attributes?: Array<StarGiftAttributeId>;
@@ -20023,6 +20250,73 @@ export interface payments_deleteStarGift {
   _: "payments.deleteStarGift";
   stargift: InputSavedStarGift;
   [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/payments.withdrawStarsRevenueToWallet */
+export interface payments_withdrawStarsRevenueToWallet {
+  _: "payments.withdrawStarsRevenueToWallet";
+  ton?: true;
+  peer: InputPeer;
+  amount?: bigint;
+  tmp_password: Uint8Array<ArrayBuffer>;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/payments.buyStarGiftOnchain */
+export interface payments_buyStarGiftOnchain {
+  _: "payments.buyStarGiftOnchain";
+  show_name?: true;
+  slug: string;
+  expected_amount: bigint;
+  peer?: InputPeer;
+  message?: TextWithEntities;
+  [R]?: payments_StarGiftOnchainSalePayload;
+}
+
+/** https://core.telegram.org/method/payments.updateStarGiftOnchainPrice */
+export interface payments_updateStarGiftOnchainPrice {
+  _: "payments.updateStarGiftOnchainPrice";
+  slug: string;
+  amount: bigint;
+  [R]?: payments_StarGiftOnchainSalePayload;
+}
+
+/** https://core.telegram.org/method/payments.cancelStarGiftOnchainSale */
+export interface payments_cancelStarGiftOnchainSale {
+  _: "payments.cancelStarGiftOnchainSale";
+  slug: string;
+  [R]?: payments_StarGiftOnchainSalePayload;
+}
+
+/** https://core.telegram.org/method/payments.sendStarGiftOnchainOffer */
+export interface payments_sendStarGiftOnchainOffer {
+  _: "payments.sendStarGiftOnchainOffer";
+  slug: string;
+  amount: bigint;
+  duration: number;
+  random_id: bigint;
+  [R]?: payments_StarGiftOnchainOfferTx;
+}
+
+/** https://core.telegram.org/method/payments.acceptStarGiftOnchainOffer */
+export interface payments_acceptStarGiftOnchainOffer {
+  _: "payments.acceptStarGiftOnchainOffer";
+  offer_msg_id: number;
+  [R]?: payments_StarGiftOnchainOfferTx;
+}
+
+/** https://core.telegram.org/method/payments.declineStarGiftOnchainOffer */
+export interface payments_declineStarGiftOnchainOffer {
+  _: "payments.declineStarGiftOnchainOffer";
+  offer_msg_id: number;
+  [R]?: Updates;
+}
+
+/** https://core.telegram.org/method/payments.cancelStarGiftOnchainOffer */
+export interface payments_cancelStarGiftOnchainOffer {
+  _: "payments.cancelStarGiftOnchainOffer";
+  offer_msg_id: number;
+  [R]?: payments_StarGiftOnchainOfferTx;
 }
 
 /** https://core.telegram.org/method/stickers.createStickerSet */
@@ -21171,6 +21465,14 @@ export interface aicompose_getToneExample {
   [R]?: AiComposeToneExample;
 }
 
+/** https://core.telegram.org/method/aicompose.setChatStyle */
+export interface aicompose_setChatStyle {
+  _: "aicompose.setChatStyle";
+  peer: InputPeer;
+  style?: InputAiComposeStyle;
+  [R]?: boolean;
+}
+
 /** https://core.telegram.org/method/communities.create */
 export interface communities_create {
   _: "communities.create";
@@ -21757,6 +22059,8 @@ export interface Types {
   "messageActionGramTransfer": messageActionGramTransfer;
   "messageActionWalletTonConnectRequest": messageActionWalletTonConnectRequest;
   "messageActionNoPaidMessagesTokenUsed": messageActionNoPaidMessagesTokenUsed;
+  "messageActionStarGiftOnchainOffer": messageActionStarGiftOnchainOffer;
+  "messageActionBotInvite": messageActionBotInvite;
   "dialog": dialog;
   "dialogFolder": dialogFolder;
   "dialogCommunity": dialogCommunity;
@@ -23260,6 +23564,7 @@ export interface Types {
   "walletTransactionPeerUnsupported": walletTransactionPeerUnsupported;
   "walletTransactionPeerChannel": walletTransactionPeerChannel;
   "walletTransactionPeerTelegramGift": walletTransactionPeerTelegramGift;
+  "walletTransactionPeerOnchainGift": walletTransactionPeerOnchainGift;
   "walletTransaction": walletTransaction;
   "wallet.transactions": wallet_transactions;
   "wallet.secretPhraseParts": wallet_secretPhraseParts;
@@ -23301,6 +23606,21 @@ export interface Types {
   "messages.botWidgetQueryAnswer": messages_botWidgetQueryAnswer;
   "messages.widgetPublicDataNotModified": messages_widgetPublicDataNotModified;
   "messages.widgetPublicData": messages_widgetPublicData;
+  "walletOnchainGiftActionBuy": walletOnchainGiftActionBuy;
+  "walletOnchainGiftActionDelist": walletOnchainGiftActionDelist;
+  "walletOnchainGiftActionChangePrice": walletOnchainGiftActionChangePrice;
+  "walletOnchainGiftActionOfferCreate": walletOnchainGiftActionOfferCreate;
+  "walletOnchainGiftActionOfferAccept": walletOnchainGiftActionOfferAccept;
+  "walletOnchainGiftActionOfferCancel": walletOnchainGiftActionOfferCancel;
+  "walletOnchainGiftActionOfferDecline": walletOnchainGiftActionOfferDecline;
+  "walletOnchainGiftActionOfferExpire": walletOnchainGiftActionOfferExpire;
+  "payments.starGiftOnchainSalePayload": payments_starGiftOnchainSalePayload;
+  "payments.starGiftOnchainFixedSalePayload": payments_starGiftOnchainFixedSalePayload;
+  "payments.starGiftOnchainOfferTxInitState": payments_starGiftOnchainOfferTxInitState;
+  "payments.starGiftOnchainOfferTxMessage": payments_starGiftOnchainOfferTxMessage;
+  "payments.starGiftOnchainOfferTx": payments_starGiftOnchainOfferTx;
+  "inputAiComposeStyle": inputAiComposeStyle;
+  "transcriptionModel": transcriptionModel;
 }
 
 export interface Functions<T = Function> {
@@ -23783,6 +24103,8 @@ export interface Functions<T = Function> {
   "messages.getWidgetPublicData": messages_getWidgetPublicData;
   "messages.transcribeAudioFile": messages_transcribeAudioFile;
   "messages.getTranscriptionLangs": messages_getTranscriptionLangs;
+  "messages.inviteUsersToBot": messages_inviteUsersToBot;
+  "messages.getTranscriptionModels": messages_getTranscriptionModels;
   "updates.getState": updates_getState;
   "updates.getDifference": updates_getDifference;
   "updates.getChannelDifference": updates_getChannelDifference;
@@ -23922,6 +24244,7 @@ export interface Functions<T = Function> {
   "bots.setJoinChatResults": bots_setJoinChatResults;
   "bots.addUsername": bots_addUsername;
   "bots.removeUsername": bots_removeUsername;
+  "bots.setBotSettings": bots_setBotSettings;
   "payments.getPaymentForm": payments_getPaymentForm;
   "payments.getPaymentReceipt": payments_getPaymentReceipt;
   "payments.validateRequestedInfo": payments_validateRequestedInfo;
@@ -23998,6 +24321,14 @@ export interface Functions<T = Function> {
   "payments.depositStarGift": payments_depositStarGift;
   "payments.displayStarGift": payments_displayStarGift;
   "payments.deleteStarGift": payments_deleteStarGift;
+  "payments.withdrawStarsRevenueToWallet": payments_withdrawStarsRevenueToWallet;
+  "payments.buyStarGiftOnchain": payments_buyStarGiftOnchain;
+  "payments.updateStarGiftOnchainPrice": payments_updateStarGiftOnchainPrice;
+  "payments.cancelStarGiftOnchainSale": payments_cancelStarGiftOnchainSale;
+  "payments.sendStarGiftOnchainOffer": payments_sendStarGiftOnchainOffer;
+  "payments.acceptStarGiftOnchainOffer": payments_acceptStarGiftOnchainOffer;
+  "payments.declineStarGiftOnchainOffer": payments_declineStarGiftOnchainOffer;
+  "payments.cancelStarGiftOnchainOffer": payments_cancelStarGiftOnchainOffer;
   "stickers.createStickerSet": stickers_createStickerSet;
   "stickers.removeStickerFromSet": stickers_removeStickerFromSet;
   "stickers.changeStickerPosition": stickers_changeStickerPosition;
@@ -24130,6 +24461,7 @@ export interface Functions<T = Function> {
   "aicompose.getTone": aicompose_getTone;
   "aicompose.getTones": aicompose_getTones;
   "aicompose.getToneExample": aicompose_getToneExample;
+  "aicompose.setChatStyle": aicompose_setChatStyle;
   "communities.create": communities_create;
   "communities.togglePeerLink": communities_togglePeerLink;
   "communities.getJoinedCommunities": communities_getJoinedCommunities;
@@ -24841,6 +25173,13 @@ export interface Enums {
   "WidgetQueryType": WidgetQueryType;
   "messages.BotWidgetQueryAnswer": messages_BotWidgetQueryAnswer;
   "messages.WidgetPublicData": messages_WidgetPublicData;
+  "WalletOnchainGiftAction": WalletOnchainGiftAction;
+  "payments.StarGiftOnchainSalePayload": payments_StarGiftOnchainSalePayload;
+  "payments.StarGiftOnchainOfferTxInitState": payments_StarGiftOnchainOfferTxInitState;
+  "payments.StarGiftOnchainOfferTxMessage": payments_StarGiftOnchainOfferTxMessage;
+  "payments.StarGiftOnchainOfferTx": payments_StarGiftOnchainOfferTx;
+  "InputAiComposeStyle": InputAiComposeStyle;
+  "TranscriptionModel": TranscriptionModel;
 }
 
 export type AnyType = Types[keyof Types];
@@ -24930,7 +25269,7 @@ export type Message = messageEmpty | message | messageService;
 export type MessageMedia = messageMediaEmpty | messageMediaPhoto | messageMediaGeo | messageMediaContact | messageMediaUnsupported | messageMediaDocument | messageMediaWebPage | messageMediaVenue | messageMediaGame | messageMediaInvoice | messageMediaGeoLive | messageMediaPoll | messageMediaDice | messageMediaStory | messageMediaGiveaway | messageMediaGiveawayResults | messageMediaPaidMedia | messageMediaToDo | messageMediaVideoStream | messageMediaWidget;
 
 /** https://core.telegram.org/type/MessageAction */
-export type MessageAction = messageActionEmpty | messageActionChatCreate | messageActionChatEditTitle | messageActionChatEditPhoto | messageActionChatDeletePhoto | messageActionChatAddUser | messageActionChatDeleteUser | messageActionChatJoinedByLink | messageActionChannelCreate | messageActionChatMigrateTo | messageActionChannelMigrateFrom | messageActionPinMessage | messageActionHistoryClear | messageActionGameScore | messageActionPaymentSentMe | messageActionPaymentSent | messageActionPhoneCall | messageActionScreenshotTaken | messageActionCustomAction | messageActionBotAllowed | messageActionSecureValuesSentMe | messageActionSecureValuesSent | messageActionContactSignUp | messageActionGeoProximityReached | messageActionGroupCall | messageActionInviteToGroupCall | messageActionSetMessagesTTL | messageActionGroupCallScheduled | messageActionSetChatTheme | messageActionChatJoinedByRequest | messageActionWebViewDataSentMe | messageActionWebViewDataSent | messageActionGiftPremium | messageActionTopicCreate | messageActionTopicEdit | messageActionSuggestProfilePhoto | messageActionRequestedPeer | messageActionSetChatWallPaper | messageActionGiftCode | messageActionGiveawayLaunch | messageActionGiveawayResults | messageActionBoostApply | messageActionRequestedPeerSentMe | messageActionPaymentRefunded | messageActionGiftStars | messageActionPrizeStars | messageActionStarGift | messageActionStarGiftUnique | messageActionPaidMessagesRefunded | messageActionPaidMessagesPrice | messageActionConferenceCall | messageActionTodoCompletions | messageActionTodoAppendTasks | messageActionSuggestedPostApproval | messageActionSuggestedPostSuccess | messageActionSuggestedPostRefund | messageActionGiftTon | messageActionSuggestBirthday | messageActionStarGiftPurchaseOffer | messageActionStarGiftPurchaseOfferDeclined | messageActionNewCreatorPending | messageActionChangeCreator | messageActionNoForwardsToggle | messageActionNoForwardsRequest | messageActionPollAppendAnswer | messageActionPollDeleteAnswer | messageActionManagedBotCreated | messageActionChangeCommunity | messageActionChatJoinedViaCommunity | messageActionGramTransfer | messageActionWalletTonConnectRequest | messageActionNoPaidMessagesTokenUsed;
+export type MessageAction = messageActionEmpty | messageActionChatCreate | messageActionChatEditTitle | messageActionChatEditPhoto | messageActionChatDeletePhoto | messageActionChatAddUser | messageActionChatDeleteUser | messageActionChatJoinedByLink | messageActionChannelCreate | messageActionChatMigrateTo | messageActionChannelMigrateFrom | messageActionPinMessage | messageActionHistoryClear | messageActionGameScore | messageActionPaymentSentMe | messageActionPaymentSent | messageActionPhoneCall | messageActionScreenshotTaken | messageActionCustomAction | messageActionBotAllowed | messageActionSecureValuesSentMe | messageActionSecureValuesSent | messageActionContactSignUp | messageActionGeoProximityReached | messageActionGroupCall | messageActionInviteToGroupCall | messageActionSetMessagesTTL | messageActionGroupCallScheduled | messageActionSetChatTheme | messageActionChatJoinedByRequest | messageActionWebViewDataSentMe | messageActionWebViewDataSent | messageActionGiftPremium | messageActionTopicCreate | messageActionTopicEdit | messageActionSuggestProfilePhoto | messageActionRequestedPeer | messageActionSetChatWallPaper | messageActionGiftCode | messageActionGiveawayLaunch | messageActionGiveawayResults | messageActionBoostApply | messageActionRequestedPeerSentMe | messageActionPaymentRefunded | messageActionGiftStars | messageActionPrizeStars | messageActionStarGift | messageActionStarGiftUnique | messageActionPaidMessagesRefunded | messageActionPaidMessagesPrice | messageActionConferenceCall | messageActionTodoCompletions | messageActionTodoAppendTasks | messageActionSuggestedPostApproval | messageActionSuggestedPostSuccess | messageActionSuggestedPostRefund | messageActionGiftTon | messageActionSuggestBirthday | messageActionStarGiftPurchaseOffer | messageActionStarGiftPurchaseOfferDeclined | messageActionNewCreatorPending | messageActionChangeCreator | messageActionNoForwardsToggle | messageActionNoForwardsRequest | messageActionPollAppendAnswer | messageActionPollDeleteAnswer | messageActionManagedBotCreated | messageActionChangeCommunity | messageActionChatJoinedViaCommunity | messageActionGramTransfer | messageActionWalletTonConnectRequest | messageActionNoPaidMessagesTokenUsed | messageActionStarGiftOnchainOffer | messageActionBotInvite;
 
 /** https://core.telegram.org/type/Dialog */
 export type Dialog = dialog | dialogFolder | dialogCommunity;
@@ -26739,7 +27078,7 @@ export type WalletUserAddress = walletUserAddress;
 export type wallet_UserAddresses = wallet_userAddresses;
 
 /** https://core.telegram.org/type/WalletTransactionPeer */
-export type WalletTransactionPeer = walletTransactionPeerUser | walletTransactionPeerAddress | walletTransactionPeerOnramp | walletTransactionPeerUnsupported | walletTransactionPeerChannel | walletTransactionPeerTelegramGift;
+export type WalletTransactionPeer = walletTransactionPeerUser | walletTransactionPeerAddress | walletTransactionPeerOnramp | walletTransactionPeerUnsupported | walletTransactionPeerChannel | walletTransactionPeerTelegramGift | walletTransactionPeerOnchainGift;
 
 /** https://core.telegram.org/type/WalletTransaction */
 export type WalletTransaction = walletTransaction;
@@ -26839,6 +27178,27 @@ export type messages_BotWidgetQueryAnswer = messages_botWidgetQueryAnswer;
 
 /** https://core.telegram.org/type/messages.WidgetPublicData */
 export type messages_WidgetPublicData = messages_widgetPublicDataNotModified | messages_widgetPublicData;
+
+/** https://core.telegram.org/type/WalletOnchainGiftAction */
+export type WalletOnchainGiftAction = walletOnchainGiftActionBuy | walletOnchainGiftActionDelist | walletOnchainGiftActionChangePrice | walletOnchainGiftActionOfferCreate | walletOnchainGiftActionOfferAccept | walletOnchainGiftActionOfferCancel | walletOnchainGiftActionOfferDecline | walletOnchainGiftActionOfferExpire;
+
+/** https://core.telegram.org/type/payments.StarGiftOnchainSalePayload */
+export type payments_StarGiftOnchainSalePayload = payments_starGiftOnchainSalePayload | payments_starGiftOnchainFixedSalePayload;
+
+/** https://core.telegram.org/type/payments.StarGiftOnchainOfferTxInitState */
+export type payments_StarGiftOnchainOfferTxInitState = payments_starGiftOnchainOfferTxInitState;
+
+/** https://core.telegram.org/type/payments.StarGiftOnchainOfferTxMessage */
+export type payments_StarGiftOnchainOfferTxMessage = payments_starGiftOnchainOfferTxMessage;
+
+/** https://core.telegram.org/type/payments.StarGiftOnchainOfferTx */
+export type payments_StarGiftOnchainOfferTx = payments_starGiftOnchainOfferTx;
+
+/** https://core.telegram.org/type/InputAiComposeStyle */
+export type InputAiComposeStyle = inputAiComposeStyle;
+
+/** https://core.telegram.org/type/TranscriptionModel */
+export type TranscriptionModel = transcriptionModel;
 
 export const schema = Object.freeze({
   definitions: {
@@ -27851,13 +28211,14 @@ export const schema = Object.freeze({
       "ChatFull",
     ],
     communityFull: [
-      0xCBB7A507,
+      0x706702FB,
       [
         ["flags", "#"],
         ["id", "long"],
         ["about", "string"],
         ["chat_photo", "Photo"],
         ["linked_peers", "Vector<CommunityPeer>"],
+        ["notify_settings", "flags.3?PeerNotifySettings"],
         ["admins_count", "flags.1?int"],
         ["kicked_count", "flags.2?int"],
         ["peer_link_requests_pending", "flags.0?int"],
@@ -28874,7 +29235,7 @@ export const schema = Object.freeze({
       "MessageAction",
     ],
     messageActionGramTransfer: [
-      0x9329EA33,
+      0x34F87469,
       [
         ["flags", "#"],
         ["comment_encrypted", "flags.1?true"],
@@ -28882,6 +29243,7 @@ export const schema = Object.freeze({
         ["peer_address", "string"],
         ["transaction_id", "string"],
         ["comment", "flags.0?string"],
+        ["onramp_provider_name", "flags.2?string"],
       ],
       "MessageAction",
     ],
@@ -28902,6 +29264,35 @@ export const schema = Object.freeze({
     messageActionNoPaidMessagesTokenUsed: [
       0xC1D2F1C6,
       [],
+      "MessageAction",
+    ],
+    messageActionStarGiftOnchainOffer: [
+      0x444A6568,
+      [
+        ["flags", "#"],
+        ["accepted", "flags.0?true"],
+        ["declined", "flags.1?true"],
+        ["cancelled", "flags.2?true"],
+        ["expired", "flags.3?true"],
+        ["settled", "flags.6?true"],
+        ["buyer", "flags.7?true"],
+        ["cancelling", "flags.8?true"],
+        ["offer_id", "long"],
+        ["gift", "StarGift"],
+        ["amount", "long"],
+        ["fee_bps", "int"],
+        ["expires_at", "int"],
+        ["offer_address", "string"],
+        ["buyer_refund", "flags.4?long"],
+        ["fine", "flags.5?long"],
+      ],
+      "MessageAction",
+    ],
+    messageActionBotInvite: [
+      0xE509B17B,
+      [
+        ["inviter_id", "long"],
+      ],
       "MessageAction",
     ],
     dialog: [
@@ -29172,7 +29563,7 @@ export const schema = Object.freeze({
       "PeerNotifySettings",
     ],
     peerSettings: [
-      0xF47741F7,
+      0x2441C84B,
       [
         ["flags", "#"],
         ["report_spam", "flags.0?true"],
@@ -29196,6 +29587,8 @@ export const schema = Object.freeze({
         ["phone_country", "flags.16?string"],
         ["name_change_date", "flags.17?int"],
         ["photo_change_date", "flags.18?int"],
+        ["bot_inviter_id", "flags.19?long"],
+        ["bot_owner_id", "flags.20?long"],
       ],
       "PeerSettings",
     ],
@@ -29412,8 +29805,10 @@ export const schema = Object.freeze({
       "contacts.Blocked",
     ],
     "messages.dialogs": [
-      0x15BA6C40,
+      0x2DFDD993,
       [
+        ["flags", "#"],
+        ["topics", "flags.0?Vector<ForumTopic>"],
         ["dialogs", "Vector<Dialog>"],
         ["messages", "Vector<Message>"],
         ["chats", "Vector<Chat>"],
@@ -29422,9 +29817,11 @@ export const schema = Object.freeze({
       "messages.Dialogs",
     ],
     "messages.dialogsSlice": [
-      0x71E094F3,
+      0xD1747044,
       [
+        ["flags", "#"],
         ["count", "int"],
+        ["topics", "flags.0?Vector<ForumTopic>"],
         ["dialogs", "Vector<Dialog>"],
         ["messages", "Vector<Message>"],
         ["chats", "Vector<Chat>"],
@@ -29837,11 +30234,13 @@ export const schema = Object.freeze({
       "Update",
     ],
     updateChannelTooLong: [
-      0x108D941F,
+      0x0F4E4E5A,
       [
         ["flags", "#"],
         ["channel_id", "long"],
         ["pts", "flags.0?int"],
+        ["last_msg_id", "flags.1?int"],
+        ["last_msg_date", "flags.1?int"],
       ],
       "Update",
     ],
@@ -31226,8 +31625,10 @@ export const schema = Object.freeze({
       "updates.Difference",
     ],
     "updates.difference": [
-      0x00F49CA0,
+      0xB78FCA40,
       [
+        ["flags", "#"],
+        ["topics", "flags.0?Vector<ForumTopic>"],
         ["new_messages", "Vector<Message>"],
         ["new_encrypted_messages", "Vector<EncryptedMessage>"],
         ["other_updates", "Vector<Update>"],
@@ -31238,8 +31639,10 @@ export const schema = Object.freeze({
       "updates.Difference",
     ],
     "updates.differenceSlice": [
-      0xA8FB1981,
+      0x07C52F53,
       [
+        ["flags", "#"],
+        ["topics", "flags.0?Vector<ForumTopic>"],
         ["new_messages", "Vector<Message>"],
         ["new_encrypted_messages", "Vector<EncryptedMessage>"],
         ["other_updates", "Vector<Update>"],
@@ -32993,11 +33396,12 @@ export const schema = Object.freeze({
       "updates.ChannelDifference",
     ],
     "updates.channelDifferenceTooLong": [
-      0xA4BCC6FE,
+      0x15B37781,
       [
         ["flags", "#"],
         ["final", "flags.0?true"],
         ["timeout", "flags.1?int"],
+        ["topics", "flags.2?Vector<ForumTopic>"],
         ["dialog", "Dialog"],
         ["messages", "Vector<Message>"],
         ["chats", "Vector<Chat>"],
@@ -33006,12 +33410,13 @@ export const schema = Object.freeze({
       "updates.ChannelDifference",
     ],
     "updates.channelDifference": [
-      0x2064674E,
+      0xD29DE13D,
       [
         ["flags", "#"],
         ["final", "flags.0?true"],
         ["pts", "int"],
         ["timeout", "flags.1?int"],
+        ["topics", "flags.2?Vector<ForumTopic>"],
         ["new_messages", "Vector<Message>"],
         ["other_updates", "Vector<Update>"],
         ["chats", "Vector<Chat>"],
@@ -33749,8 +34154,10 @@ export const schema = Object.freeze({
       "InlineBotSwitchPM",
     ],
     "messages.peerDialogs": [
-      0x3371C354,
+      0xA749F3E5,
       [
+        ["flags", "#"],
+        ["topics", "flags.0?Vector<ForumTopic>"],
         ["dialogs", "Vector<Dialog>"],
         ["messages", "Vector<Message>"],
         ["chats", "Vector<Chat>"],
@@ -33846,15 +34253,16 @@ export const schema = Object.freeze({
       "contacts.TopPeers",
     ],
     draftMessageEmpty: [
-      0x1B0C841A,
+      0x22C44BC8,
       [
         ["flags", "#"],
         ["date", "flags.0?int"],
+        ["ai_style", "flags.1?InputAiComposeStyle"],
       ],
       "DraftMessage",
     ],
     draftMessage: [
-      0x60FE3294,
+      0x9CB1D4FA,
       [
         ["flags", "#"],
         ["no_webpage", "flags.1?true"],
@@ -33867,6 +34275,7 @@ export const schema = Object.freeze({
         ["effect", "flags.7?long"],
         ["suggested_post", "flags.8?SuggestedPost"],
         ["rich_message", "flags.9?RichMessage"],
+        ["ai_style", "flags.10?InputAiComposeStyle"],
       ],
       "DraftMessage",
     ],
@@ -34588,8 +34997,10 @@ export const schema = Object.freeze({
       "PageBlock",
     ],
     pageBlockBlockquoteBlocks: [
-      0x0E6E47C4,
+      0x2613F896,
       [
+        ["flags", "#"],
+        ["collapsed", "flags.0?true"],
         ["blocks", "Vector<PageBlock>"],
         ["caption", "RichText"],
       ],
@@ -38716,10 +39127,11 @@ export const schema = Object.freeze({
       "ForumTopic",
     ],
     "messages.forumTopics": [
-      0x367617D3,
+      0xA9CE6E95,
       [
         ["flags", "#"],
         ["order_by_create_date", "flags.0?true"],
+        ["top_icons", "flags.1?Vector<long>"],
         ["count", "int"],
         ["topics", "Vector<ForumTopic>"],
         ["messages", "Vector<Message>"],
@@ -40663,7 +41075,7 @@ export const schema = Object.freeze({
       "StarGift",
     ],
     starGiftUnique: [
-      0x85F0A9CD,
+      0x87214192,
       [
         ["flags", "#"],
         ["require_premium", "flags.6?true"],
@@ -40671,6 +41083,11 @@ export const schema = Object.freeze({
         ["theme_available", "flags.9?true"],
         ["burned", "flags.14?true"],
         ["crafted", "flags.15?true"],
+        ["onchain_sale", "flags.17?true"],
+        ["fixed_sale", "flags.19?true"],
+        ["my_sale", "flags.21?true"],
+        ["offer_min_amount", "flags.18?long"],
+        ["fee_bps", "flags.20?int"],
         ["id", "long"],
         ["gift_id", "long"],
         ["title", "string"],
@@ -42486,6 +42903,13 @@ export const schema = Object.freeze({
       ],
       "WalletTransactionPeer",
     ],
+    walletTransactionPeerOnchainGift: [
+      0x4AF4AFF8,
+      [
+        ["action", "WalletOnchainGiftAction"],
+      ],
+      "WalletTransactionPeer",
+    ],
     walletTransaction: [
       0x952DC143,
       [
@@ -42495,6 +42919,7 @@ export const schema = Object.freeze({
         ["failed", "flags.2?true"],
         ["key_change", "flags.5?true"],
         ["comment_encrypted", "flags.6?true"],
+        ["suspected_spam", "flags.8?true"],
         ["id", "string"],
         ["amount", "long"],
         ["fee", "long"],
@@ -42864,6 +43289,161 @@ export const schema = Object.freeze({
         ["period", "int"],
       ],
       "messages.WidgetPublicData",
+    ],
+    walletOnchainGiftActionBuy: [
+      0xF932B52D,
+      [],
+      "WalletOnchainGiftAction",
+    ],
+    walletOnchainGiftActionDelist: [
+      0x9A082F8E,
+      [],
+      "WalletOnchainGiftAction",
+    ],
+    walletOnchainGiftActionChangePrice: [
+      0x480A59BD,
+      [
+        ["flags", "#"],
+        ["old_price", "flags.0?long"],
+        ["new_price", "long"],
+      ],
+      "WalletOnchainGiftAction",
+    ],
+    walletOnchainGiftActionOfferCreate: [
+      0xE50FD20E,
+      [
+        ["flags", "#"],
+        ["offer_address", "string"],
+        ["counterparty_address", "flags.0?string"],
+        ["price", "long"],
+        ["amount", "long"],
+        ["service_fee", "long"],
+        ["expires_at", "flags.1?int"],
+      ],
+      "WalletOnchainGiftAction",
+    ],
+    walletOnchainGiftActionOfferAccept: [
+      0xF4D60E48,
+      [
+        ["flags", "#"],
+        ["buyer", "flags.0?true"],
+        ["offer_address", "string"],
+        ["counterparty_address", "string"],
+        ["price", "long"],
+        ["service_fee", "long"],
+      ],
+      "WalletOnchainGiftAction",
+    ],
+    walletOnchainGiftActionOfferCancel: [
+      0x65C8B78D,
+      [
+        ["flags", "#"],
+        ["offer_address", "string"],
+        ["counterparty_address", "flags.0?string"],
+        ["price", "flags.1?long"],
+        ["refund_amount", "long"],
+        ["fine", "flags.2?long"],
+      ],
+      "WalletOnchainGiftAction",
+    ],
+    walletOnchainGiftActionOfferDecline: [
+      0xC5A854EC,
+      [
+        ["flags", "#"],
+        ["offer_address", "string"],
+        ["counterparty_address", "flags.0?string"],
+        ["price", "flags.1?long"],
+        ["refund_amount", "long"],
+      ],
+      "WalletOnchainGiftAction",
+    ],
+    walletOnchainGiftActionOfferExpire: [
+      0xDA858ED0,
+      [
+        ["flags", "#"],
+        ["offer_address", "string"],
+        ["counterparty_address", "flags.0?string"],
+        ["price", "flags.1?long"],
+        ["refund_amount", "long"],
+      ],
+      "WalletOnchainGiftAction",
+    ],
+    "payments.starGiftOnchainSalePayload": [
+      0x3D1356F0,
+      [
+        ["flags", "#"],
+        ["gasless_available", "flags.0?true"],
+        ["nft_address", "string"],
+        ["amount", "long"],
+        ["payload", "bytes"],
+      ],
+      "payments.StarGiftOnchainSalePayload",
+    ],
+    "payments.starGiftOnchainFixedSalePayload": [
+      0x82F9C2B7,
+      [
+        ["flags", "#"],
+        ["sale_address", "string"],
+        ["messages", "Vector<payments.StarGiftOnchainOfferTxMessage>"],
+        ["gasless_messages", "flags.0?Vector<payments.StarGiftOnchainOfferTxMessage>"],
+      ],
+      "payments.StarGiftOnchainSalePayload",
+    ],
+    "payments.starGiftOnchainOfferTxInitState": [
+      0x08D6E475,
+      [
+        ["code", "bytes"],
+        ["data", "bytes"],
+      ],
+      "payments.StarGiftOnchainOfferTxInitState",
+    ],
+    "payments.starGiftOnchainOfferTxMessage": [
+      0x889C8615,
+      [
+        ["flags", "#"],
+        ["destination", "string"],
+        ["value", "long"],
+        ["mode", "int"],
+        ["body", "bytes"],
+        ["init_state", "flags.0?payments.StarGiftOnchainOfferTxInitState"],
+      ],
+      "payments.StarGiftOnchainOfferTxMessage",
+    ],
+    "payments.starGiftOnchainOfferTx": [
+      0xFE5681CF,
+      [
+        ["flags", "#"],
+        ["offer_id", "long"],
+        ["offer_address", "string"],
+        ["expires_at", "int"],
+        ["message", "payments.StarGiftOnchainOfferTxMessage"],
+        ["gasless_message", "flags.3?payments.StarGiftOnchainOfferTxMessage"],
+        ["rent_budget", "flags.0?long"],
+        ["execution_allowance", "flags.0?long"],
+        ["forward_amount", "flags.1?long"],
+        ["fine", "flags.2?long"],
+      ],
+      "payments.StarGiftOnchainOfferTx",
+    ],
+    inputAiComposeStyle: [
+      0xA82101F0,
+      [
+        ["flags", "#"],
+        ["emojify", "flags.2?true"],
+        ["proofread", "flags.3?true"],
+        ["tone", "flags.0?InputAiComposeTone"],
+        ["to_lang", "flags.1?string"],
+      ],
+      "InputAiComposeStyle",
+    ],
+    transcriptionModel: [
+      0x00C16F15,
+      [
+        ["document", "Document"],
+        ["languages", "Vector<string>"],
+        ["version", "int"],
+      ],
+      "TranscriptionModel",
     ],
     invokeWithBusinessConnectionPrefix: [
       0xDD289F8E,
@@ -46742,11 +47322,13 @@ export const schema = Object.freeze({
       "Updates",
     ],
     "messages.getForumTopics": [
-      0x3BA47BFF,
+      0xC68C219A,
       [
         ["flags", "#"],
         ["peer", "InputPeer"],
         ["q", "flags.0?string"],
+        ["icon_emoji_id", "flags.1?long"],
+        ["closed", "flags.2?Bool"],
         ["offset_date", "int"],
         ["offset_id", "int"],
         ["offset_topic", "int"],
@@ -47107,6 +47689,21 @@ export const schema = Object.freeze({
         ["peer", "flags.0?InputPeer"],
       ],
       "Vector<string>",
+    ],
+    "messages.inviteUsersToBot": [
+      0x1DB7EFFB,
+      [
+        ["bot", "InputUser"],
+        ["users", "Vector<InputUser>"],
+      ],
+      "Bool",
+    ],
+    "messages.getTranscriptionModels": [
+      0x081F6321,
+      [
+        ["version", "int"],
+      ],
+      "Vector<TranscriptionModel>",
     ],
     "updates.getState": [
       0xEDD4882A,
@@ -48263,6 +48860,29 @@ export const schema = Object.freeze({
       ],
       "Bool",
     ],
+    "bots.setBotSettings": [
+      0x7CC0C0CA,
+      [
+        ["flags", "#"],
+        ["bot", "flags.0?InputUser"],
+        ["inline_mode", "flags.1?Bool"],
+        ["inline_placeholder", "flags.2?string"],
+        ["inline_geo", "flags.3?Bool"],
+        ["inline_feedback", "flags.4?int"],
+        ["nochats", "flags.5?Bool"],
+        ["chat_history", "flags.6?Bool"],
+        ["business", "flags.7?Bool"],
+        ["can_manage_bots", "flags.8?Bool"],
+        ["guestchat", "flags.9?Bool"],
+        ["guard", "flags.10?Bool"],
+        ["forum_view", "flags.11?Bool"],
+        ["forum_can_manage_topics", "flags.12?Bool"],
+        ["forum_sidebar", "flags.13?Bool"],
+        ["bot_to_bot_communication_mode", "flags.14?Bool"],
+        ["callback_mode", "flags.15?string"],
+      ],
+      "User",
+    ],
     "payments.getPaymentForm": [
       0x37148DBB,
       [
@@ -48691,6 +49311,8 @@ export const schema = Object.freeze({
         ["sort_by_num", "flags.2?true"],
         ["for_craft", "flags.4?true"],
         ["stars_only", "flags.5?true"],
+        ["ton_only", "flags.6?true"],
+        ["fragment_only", "flags.7?true"],
         ["attributes_hash", "flags.0?long"],
         ["gift_id", "long"],
         ["attributes", "flags.3?Vector<StarGiftAttributeId>"],
@@ -48942,6 +49564,75 @@ export const schema = Object.freeze({
         ["stargift", "InputSavedStarGift"],
       ],
       "Bool",
+    ],
+    "payments.withdrawStarsRevenueToWallet": [
+      0x5717E709,
+      [
+        ["flags", "#"],
+        ["ton", "flags.0?true"],
+        ["peer", "InputPeer"],
+        ["amount", "flags.1?long"],
+        ["tmp_password", "bytes"],
+      ],
+      "Bool",
+    ],
+    "payments.buyStarGiftOnchain": [
+      0x5C76A369,
+      [
+        ["flags", "#"],
+        ["show_name", "flags.2?true"],
+        ["slug", "string"],
+        ["expected_amount", "long"],
+        ["peer", "flags.0?InputPeer"],
+        ["message", "flags.1?TextWithEntities"],
+      ],
+      "payments.StarGiftOnchainSalePayload",
+    ],
+    "payments.updateStarGiftOnchainPrice": [
+      0xC240E3CF,
+      [
+        ["slug", "string"],
+        ["amount", "long"],
+      ],
+      "payments.StarGiftOnchainSalePayload",
+    ],
+    "payments.cancelStarGiftOnchainSale": [
+      0xA24F493A,
+      [
+        ["slug", "string"],
+      ],
+      "payments.StarGiftOnchainSalePayload",
+    ],
+    "payments.sendStarGiftOnchainOffer": [
+      0xB57D903E,
+      [
+        ["slug", "string"],
+        ["amount", "long"],
+        ["duration", "int"],
+        ["random_id", "long"],
+      ],
+      "payments.StarGiftOnchainOfferTx",
+    ],
+    "payments.acceptStarGiftOnchainOffer": [
+      0xFBBA9EDE,
+      [
+        ["offer_msg_id", "int"],
+      ],
+      "payments.StarGiftOnchainOfferTx",
+    ],
+    "payments.declineStarGiftOnchainOffer": [
+      0x5A1186A6,
+      [
+        ["offer_msg_id", "int"],
+      ],
+      "Updates",
+    ],
+    "payments.cancelStarGiftOnchainOffer": [
+      0x1C12BABC,
+      [
+        ["offer_msg_id", "int"],
+      ],
+      "payments.StarGiftOnchainOfferTx",
     ],
     "stickers.createStickerSet": [
       0x9021AB67,
@@ -50123,6 +50814,15 @@ export const schema = Object.freeze({
       ],
       "AiComposeToneExample",
     ],
+    "aicompose.setChatStyle": [
+      0x5D9939C0,
+      [
+        ["flags", "#"],
+        ["peer", "InputPeer"],
+        ["style", "flags.0?InputAiComposeStyle"],
+      ],
+      "Bool",
+    ],
     "communities.create": [
       0xA63859EC,
       [
@@ -50623,7 +51323,7 @@ export const schema = Object.freeze({
     [0x65EFE954]: "community",
     [0x2633421B]: "chatFull",
     [0xC4C4DD40]: "channelFull",
-    [0xCBB7A507]: "communityFull",
+    [0x706702FB]: "communityFull",
     [0x38E79FDE]: "chatParticipant",
     [0xE1F867B8]: "chatParticipantCreator",
     [0x0360D5D2]: "chatParticipantAdmin",
@@ -50723,9 +51423,11 @@ export const schema = Object.freeze({
     [0x16605E3E]: "messageActionManagedBotCreated",
     [0x5D20BAE8]: "messageActionChangeCommunity",
     [0x4A8BFE80]: "messageActionChatJoinedViaCommunity",
-    [0x9329EA33]: "messageActionGramTransfer",
+    [0x34F87469]: "messageActionGramTransfer",
     [0x69B8C4BF]: "messageActionWalletTonConnectRequest",
     [0xC1D2F1C6]: "messageActionNoPaidMessagesTokenUsed",
+    [0x444A6568]: "messageActionStarGiftOnchainOffer",
+    [0xE509B17B]: "messageActionBotInvite",
     [0xFC89F7F3]: "dialog",
     [0x71BD134C]: "dialogFolder",
     [0xF78A0973]: "dialogCommunity",
@@ -50753,7 +51455,7 @@ export const schema = Object.freeze({
     [0x27BB1ADC]: "inputNotifyCommunity",
     [0xCACB6AE2]: "inputPeerNotifySettings",
     [0x99622C0C]: "peerNotifySettings",
-    [0xF47741F7]: "peerSettings",
+    [0x2441C84B]: "peerSettings",
     [0xA437C3ED]: "wallPaper",
     [0xE0804116]: "wallPaperNoFile",
     [0x58DBCAB8]: "inputReportReasonSpam",
@@ -50775,8 +51477,8 @@ export const schema = Object.freeze({
     [0x77D01C3B]: "contacts.importedContacts",
     [0x0ADE1591]: "contacts.blocked",
     [0xE1664194]: "contacts.blockedSlice",
-    [0x15BA6C40]: "messages.dialogs",
-    [0x71E094F3]: "messages.dialogsSlice",
+    [0x2DFDD993]: "messages.dialogs",
+    [0xD1747044]: "messages.dialogsSlice",
     [0xF0E3E596]: "messages.dialogsNotModified",
     [0x1D73E7EA]: "messages.messages",
     [0x5F206716]: "messages.messagesSlice",
@@ -50828,7 +51530,7 @@ export const schema = Object.freeze({
     [0x2F2F21BF]: "updateReadHistoryOutbox",
     [0x7F891213]: "updateWebPage",
     [0xF8227181]: "updateReadMessagesContents",
-    [0x108D941F]: "updateChannelTooLong",
+    [0x0F4E4E5A]: "updateChannelTooLong",
     [0x635B4C09]: "updateChannel",
     [0x62BA04D9]: "updateNewChannelMessage",
     [0x922E6E10]: "updateReadChannelInbox",
@@ -50982,8 +51684,8 @@ export const schema = Object.freeze({
     [0x734C2E7B]: "updateTranscribedAudioFile",
     [0xA56C2A3E]: "updates.state",
     [0x5D75A138]: "updates.differenceEmpty",
-    [0x00F49CA0]: "updates.difference",
-    [0xA8FB1981]: "updates.differenceSlice",
+    [0xB78FCA40]: "updates.difference",
+    [0x07C52F53]: "updates.differenceSlice",
     [0x4AFE8F6D]: "updates.differenceTooLong",
     [0xE317AF7E]: "updatesTooLong",
     [0x313BC7F8]: "updateShortMessage",
@@ -51194,8 +51896,8 @@ export const schema = Object.freeze({
     [0x7F077AD9]: "contacts.resolvedPeer",
     [0x0AE30253]: "messageRange",
     [0x3E11AFFB]: "updates.channelDifferenceEmpty",
-    [0xA4BCC6FE]: "updates.channelDifferenceTooLong",
-    [0x2064674E]: "updates.channelDifference",
+    [0x15B37781]: "updates.channelDifferenceTooLong",
+    [0xD29DE13D]: "updates.channelDifference",
     [0x94D42EE7]: "channelMessagesFilterEmpty",
     [0xCD77D957]: "channelMessagesFilter",
     [0x1BD54456]: "channelParticipant",
@@ -51268,7 +51970,7 @@ export const schema = Object.freeze({
     [0x890C3D89]: "inputBotInlineMessageID",
     [0xB6D915D7]: "inputBotInlineMessageID64",
     [0x3C20629F]: "inlineBotSwitchPM",
-    [0x3371C354]: "messages.peerDialogs",
+    [0xA749F3E5]: "messages.peerDialogs",
     [0xEDCDC05B]: "topPeer",
     [0xAB661B5B]: "topPeerCategoryBotsPM",
     [0x148677E2]: "topPeerCategoryBotsInline",
@@ -51284,8 +51986,8 @@ export const schema = Object.freeze({
     [0xDE266EF5]: "contacts.topPeersNotModified",
     [0x70B772A8]: "contacts.topPeers",
     [0xB52C939D]: "contacts.topPeersDisabled",
-    [0x1B0C841A]: "draftMessageEmpty",
-    [0x60FE3294]: "draftMessage",
+    [0x22C44BC8]: "draftMessageEmpty",
+    [0x9CB1D4FA]: "draftMessage",
     [0xC6DC0C66]: "messages.featuredStickersNotModified",
     [0xBE382906]: "messages.featuredStickers",
     [0x0B17F890]: "messages.recentStickersNotModified",
@@ -51375,7 +52077,7 @@ export const schema = Object.freeze({
     [0x59080C20]: "pageBlockMath",
     [0x3C29A3E2]: "pageBlockThinking",
     [0x574B617F]: "inputPageBlockMap",
-    [0x0E6E47C4]: "pageBlockBlockquoteBlocks",
+    [0x2613F896]: "pageBlockBlockquoteBlocks",
     [0x6D640318]: "pageBlockButtonRow",
     [0x38FA3BA3]: "pageBlockDocument",
     [0x85E42301]: "phoneCallDiscardReasonMissed",
@@ -51829,7 +52531,7 @@ export const schema = Object.freeze({
     [0xB4073647]: "username",
     [0x023F109B]: "forumTopicDeleted",
     [0xFCDAD815]: "forumTopic",
-    [0x367617D3]: "messages.forumTopics",
+    [0xA9CE6E95]: "messages.forumTopics",
     [0x43B46B20]: "defaultHistoryTTL",
     [0x41BF109B]: "exportedContactToken",
     [0x5F3B8A00]: "requestPeerTypeUser",
@@ -52025,7 +52727,7 @@ export const schema = Object.freeze({
     [0x94CE852A]: "starsGiveawayOption",
     [0x54236209]: "starsGiveawayWinnersOption",
     [0x313A9547]: "starGift",
-    [0x85F0A9CD]: "starGiftUnique",
+    [0x87214192]: "starGiftUnique",
     [0xA388A368]: "payments.starGiftsNotModified",
     [0x2ED82995]: "payments.starGifts",
     [0x7903E3D9]: "messageReportOption",
@@ -52229,6 +52931,7 @@ export const schema = Object.freeze({
     [0x728BED5A]: "walletTransactionPeerUnsupported",
     [0x54E70C31]: "walletTransactionPeerChannel",
     [0xF4729499]: "walletTransactionPeerTelegramGift",
+    [0x4AF4AFF8]: "walletTransactionPeerOnchainGift",
     [0x952DC143]: "walletTransaction",
     [0x4322D5A5]: "wallet.transactions",
     [0xE6D0EF01]: "wallet.secretPhraseParts",
@@ -52270,7 +52973,22 @@ export const schema = Object.freeze({
     [0x95B73023]: "messages.botWidgetQueryAnswer",
     [0xB9196E57]: "messages.widgetPublicDataNotModified",
     [0x04493BFF]: "messages.widgetPublicData",
+    [0xF932B52D]: "walletOnchainGiftActionBuy",
+    [0x9A082F8E]: "walletOnchainGiftActionDelist",
+    [0x480A59BD]: "walletOnchainGiftActionChangePrice",
+    [0xE50FD20E]: "walletOnchainGiftActionOfferCreate",
+    [0xF4D60E48]: "walletOnchainGiftActionOfferAccept",
+    [0x65C8B78D]: "walletOnchainGiftActionOfferCancel",
+    [0xC5A854EC]: "walletOnchainGiftActionOfferDecline",
+    [0xDA858ED0]: "walletOnchainGiftActionOfferExpire",
+    [0x3D1356F0]: "payments.starGiftOnchainSalePayload",
+    [0x82F9C2B7]: "payments.starGiftOnchainFixedSalePayload",
+    [0x08D6E475]: "payments.starGiftOnchainOfferTxInitState",
+    [0x889C8615]: "payments.starGiftOnchainOfferTxMessage",
+    [0xFE5681CF]: "payments.starGiftOnchainOfferTx",
+    [0xA82101F0]: "inputAiComposeStyle",
+    [0x00C16F15]: "transcriptionModel",
   },
 }) as unknown as Schema;
 
-export const LAYER = 233;
+export const LAYER = 234;
