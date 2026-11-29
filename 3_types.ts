@@ -24,6 +24,7 @@ export * from "./types/0_authorization_session.ts";
 export * from "./types/0_authorization_state.ts";
 export * from "./types/0_birthday.ts";
 export * from "./types/0_bot_command.ts";
+export * from "./types/0_bot_settings.ts";
 export * from "./types/0_bot_token_check_result.ts";
 export * from "./types/0_business_away_message_schedule.ts";
 export * from "./types/0_button_style.ts";

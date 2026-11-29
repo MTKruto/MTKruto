@@ -20,6 +20,7 @@
 
 import { Api } from "../2_tl.ts";
 import { type BotCommand, botCommandScopeToTlObject, constructBotCommand, type Update } from "../3_types.ts";
+import { type BotSettings, botSettingsToTlObject } from "../types/0_bot_settings.ts";
 import type { DeleteMyCommandsParams, GetMyCommandsParams, GetMyDescriptionParams, GetMyNameParams, GetMyShortDescriptionParams, SetMyCommandsParams, SetMyDescriptionParams, SetMyNameParams, SetMyShortDescriptionParams } from "./0_params.ts";
 import type { UpdateProcessor } from "./0_update_processor.ts";
 import type { C } from "./1_types.ts";
@@ -112,5 +113,11 @@ export class BotInfoManager implements UpdateProcessor<BotInfoManagerUpdate, fal
     const commands = update.commands.map(constructBotCommand);
 
     return { type: "botCommands", botCommands: { botId, chatId, commands } };
+  }
+
+  async setMySettings(settings: BotSettings) {
+    this.#c.storage.assertBot("setMySettings");
+    const call = botSettingsToTlObject(settings);
+    await this.#c.invoke(call);
   }
 }
