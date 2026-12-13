@@ -343,7 +343,7 @@ export function constructMessageEntity(obj: Api.MessageEntity): MessageEntity | 
   }
 }
 
-export function messageEntityToTlObject(entity: MessageEntity, getPeer: PeerGetter): Api.MessageEntity {
+export function messageEntityToTlObject(entity: MessageEntity, getPeer: PeerGetter, isBot: boolean): Api.MessageEntity {
   const { offset, length } = entity;
   switch (entity.type) {
     case "mention":
@@ -371,10 +371,10 @@ export function messageEntityToTlObject(entity: MessageEntity, getPeer: PeerGett
           const id = Number(url.searchParams.get("id"));
           if (!isNaN(id)) {
             const peer = getPeer({ _: "peerUser", user_id: BigInt(id) });
-            if (!peer) {
+            if (!peer && !isBot) {
               unreachable();
             }
-            return { _: "inputMessageEntityMentionName", offset, length, user_id: { _: "inputUser", user_id: BigInt(peer[0].id), access_hash: peer[1] } };
+            return { _: "inputMessageEntityMentionName", offset, length, user_id: { _: "inputUser", user_id: BigInt(peer?.[0].id ?? id), access_hash: peer?.[1] ?? 0n } };
           }
         }
       } catch {
@@ -384,10 +384,10 @@ export function messageEntityToTlObject(entity: MessageEntity, getPeer: PeerGett
     }
     case "textMention": {
       const peer = getPeer({ _: "peerUser", user_id: BigInt(entity.userId) });
-      if (!peer) {
+      if (!peer && !isBot) {
         unreachable();
       }
-      return { _: "inputMessageEntityMentionName", offset, length, user_id: { _: "inputUser", user_id: BigInt(peer[0].id), access_hash: peer[1] } };
+      return { _: "inputMessageEntityMentionName", offset, length, user_id: { _: "inputUser", user_id: BigInt(peer?.[0].id ?? entity.userId), access_hash: peer?.[1] ?? 0n } };
     }
     case "cashtag":
       return { _: "messageEntityCashtag", offset, length };

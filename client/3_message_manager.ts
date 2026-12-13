@@ -192,7 +192,7 @@ export class MessageManager implements UpdateProcessor<MessageManagerUpdate, tru
 
   parseText(text_: string, params?: { parseMode?: ParseMode; entities?: MessageEntity[] }, isEmptyAllowed?: boolean): [string, Api.MessageEntity[] | undefined] {
     const [text, entities_] = MessageManager.parseText(text_, params?.entities ?? [], params?.parseMode === null ? null : params?.parseMode ?? this.#c.parseMode, isEmptyAllowed);
-    const entities = entities_?.length > 0 ? entities_.map((v) => messageEntityToTlObject(v, this.#c.getPeer)) : undefined;
+    const entities = entities_?.length > 0 ? entities_.map((v) => messageEntityToTlObject(v, this.#c.getPeer, this.#c.storage.isBot)) : undefined;
     return [text, entities] as const;
   }
 
@@ -697,7 +697,7 @@ export class MessageManager implements UpdateProcessor<MessageManagerUpdate, tru
         reply_to_msg_id: params.replyTo.messageId,
         top_msg_id: topMsgId,
         quote_text: params.replyTo.quote?.text,
-        quote_entities: await Promise.all(params.replyTo.quote?.entities.map((v) => messageEntityToTlObject(v, this.#c.getPeer)) ?? []),
+        quote_entities: await Promise.all(params.replyTo.quote?.entities.map((v) => messageEntityToTlObject(v, this.#c.getPeer, this.#c.storage.isBot)) ?? []),
         quote_offset: params.replyTo.quote?.offset,
         monoforum_peer_id: directMessagesTopicId ? await this.#c.getInputPeer(directMessagesTopicId) : undefined,
         poll_option: params.replyTo.pollOptionIndex !== undefined ? encodeText(String(params.replyTo.pollOptionIndex)) : undefined,
@@ -2962,7 +2962,7 @@ export class MessageManager implements UpdateProcessor<MessageManagerUpdate, tru
     const result = await this.#c.invoke({
       _: "messages.translateText",
       to_lang: toLanguage,
-      text: texts.map((v) => ({ _: "textWithEntities", text: v.text, entities: v.entities.map((v) => messageEntityToTlObject(v, this.#c.getPeer)) })),
+      text: texts.map((v) => ({ _: "textWithEntities", text: v.text, entities: v.entities.map((v) => messageEntityToTlObject(v, this.#c.getPeer, this.#c.storage.isBot)) })),
       tone: params?.tone,
     });
     return result.result.map((v) => ({ text: v.text, entities: v.entities.map(constructMessageEntity).filter((v) => v !== null) }));
