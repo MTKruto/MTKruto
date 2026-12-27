@@ -1871,6 +1871,7 @@ export interface dialog {
   pinned?: true;
   unread_mark?: true;
   view_forum_as_messages?: true;
+  spam?: true;
   peer: Peer;
   top_message: number;
   read_inbox_max_id: number;
@@ -2113,6 +2114,7 @@ export interface peerSettings {
   request_chat_broadcast?: true;
   business_bot_paused?: true;
   business_bot_can_reply?: true;
+  spam?: true;
   geo_distance?: number;
   request_chat_title?: string;
   request_chat_date?: number;
@@ -2263,6 +2265,7 @@ export interface userFull {
   bot_manager_id?: bigint;
   wallet_card?: wallet_Card;
   share_theme?: ShareTheme;
+  bot_profile_widget?: BotProfileWidget;
 }
 
 /** https://core.telegram.org/constructor/contact */
@@ -2715,6 +2718,7 @@ export interface updateChannelTooLong {
   pts?: number;
   last_msg_id?: number;
   last_msg_date?: number;
+  last_message?: Message;
 }
 
 /** https://core.telegram.org/constructor/updateChannel */
@@ -3890,6 +3894,51 @@ export interface updateTranscribedAudioFile {
   pending?: true;
   transcription_id: bigint;
   text: string;
+}
+
+/** https://core.telegram.org/constructor/updateBotProfileWidgetQuery */
+export interface updateBotProfileWidgetQuery {
+  _: "updateBotProfileWidgetQuery";
+  query_id: bigint;
+  query_type: WidgetQueryType;
+  user_id: bigint;
+  data: Uint8Array<ArrayBuffer>;
+  wallet_card?: wallet_Card;
+}
+
+/** https://core.telegram.org/constructor/updateBotProfileWidgetData */
+export interface updateBotProfileWidgetData {
+  _: "updateBotProfileWidgetData";
+  bot_id: bigint;
+  chat_data: string;
+}
+
+/** https://core.telegram.org/constructor/updateBotProfileWidget */
+export interface updateBotProfileWidget {
+  _: "updateBotProfileWidget";
+  bot_id: bigint;
+  widget?: BotProfileWidget;
+}
+
+/** https://core.telegram.org/constructor/updateReadFeed */
+export interface updateReadFeed {
+  _: "updateReadFeed";
+  filter_id: number;
+  max_position: FeedPosition;
+  unread_count?: number;
+  unread_muted_count?: number;
+}
+
+/** https://core.telegram.org/constructor/updateSimBindState */
+export interface updateSimBindState {
+  _: "updateSimBindState";
+  state: account_SimBindState;
+}
+
+/** https://core.telegram.org/constructor/updateForYouSettings */
+export interface updateForYouSettings {
+  _: "updateForYouSettings";
+  settings: FeedSettings;
 }
 
 /** https://core.telegram.org/constructor/updates.state */
@@ -9754,6 +9803,7 @@ export interface messages_sponsoredMessages {
   posts_between?: number;
   start_delay?: number;
   between_delay?: number;
+  first_after_posts?: number;
   messages: Array<SponsoredMessage>;
   chats: Array<Chat>;
   users: Array<User>;
@@ -12204,6 +12254,7 @@ export interface starGift {
   limited_per_user?: true;
   peer_color_available?: true;
   auction?: true;
+  new?: true;
   id: bigint;
   sticker: Document;
   stars: bigint;
@@ -13210,6 +13261,11 @@ export interface inputMessageReadMetric {
   active_time_in_view_ms: number;
   height_to_viewport_ratio_permille: number;
   seen_range_ratio_permille: number;
+  recommendation_id?: bigint;
+  recommendation_rank?: number;
+  recommendation_role?: string;
+  surface?: string;
+  event_time?: number;
 }
 
 /** https://core.telegram.org/constructor/bots.exportedBotToken */
@@ -13831,6 +13887,12 @@ export interface walletTransactionPeerOnchainGift {
   action: WalletOnchainGiftAction;
 }
 
+/** https://core.telegram.org/constructor/walletTransactionPeerStaking */
+export interface walletTransactionPeerStaking {
+  _: "walletTransactionPeerStaking";
+  action: WalletStakingAction;
+}
+
 /** https://core.telegram.org/constructor/walletTransaction */
 export interface walletTransaction {
   _: "walletTransaction";
@@ -14287,6 +14349,253 @@ export interface transcriptionModel {
   document: Document;
   languages: Array<string>;
   version: number;
+}
+
+/** https://core.telegram.org/constructor/botProfileWidget */
+export interface botProfileWidget {
+  _: "botProfileWidget";
+  can_query?: true;
+  background_query?: true;
+  payload: Uint8Array<ArrayBuffer>;
+  public_data?: string;
+  public_data_hash?: bigint;
+  chat_data?: string;
+}
+
+/** https://core.telegram.org/constructor/feedPosition */
+export interface feedPosition {
+  _: "feedPosition";
+  date: number;
+  peer: Peer;
+  id: number;
+}
+
+/** https://core.telegram.org/constructor/feed.feedMessagesNotModified */
+export interface feed_feedMessagesNotModified {
+  _: "feed.feedMessagesNotModified";
+  settings: FeedSettings;
+}
+
+/** https://core.telegram.org/constructor/feed.feedMessages */
+export interface feed_feedMessages {
+  _: "feed.feedMessages";
+  settings: FeedSettings;
+  max_position?: FeedPosition;
+  min_position?: FeedPosition;
+  read_max_position?: FeedPosition;
+  messages: Array<Message>;
+  chats: Array<Chat>;
+  users: Array<User>;
+}
+
+/** https://core.telegram.org/constructor/feedItemMessage */
+export interface feedItemMessage {
+  _: "feedItemMessage";
+  message: Message;
+}
+
+/** https://core.telegram.org/constructor/feedItemMessageGroup */
+export interface feedItemMessageGroup {
+  _: "feedItemMessageGroup";
+  messages: Array<Message>;
+}
+
+/** https://core.telegram.org/constructor/feedItemInterestCategories */
+export interface feedItemInterestCategories {
+  _: "feedItemInterestCategories";
+}
+
+/** https://core.telegram.org/constructor/feed.forYouFeed */
+export interface feed_forYouFeed {
+  _: "feed.forYouFeed";
+  items: Array<FeedItem>;
+  chats: Array<Chat>;
+  users: Array<User>;
+  recommendation_id?: bigint;
+}
+
+/** https://core.telegram.org/constructor/feed.interestCategory */
+export interface feed_interestCategory {
+  _: "feed.interestCategory";
+  id: number;
+  title: string;
+  emoji?: string;
+  emoji_document_id?: bigint;
+}
+
+/** https://core.telegram.org/constructor/feed.interestCategoriesNotModified */
+export interface feed_interestCategoriesNotModified {
+  _: "feed.interestCategoriesNotModified";
+}
+
+/** https://core.telegram.org/constructor/feed.interestCategories */
+export interface feed_interestCategories {
+  _: "feed.interestCategories";
+  categories: Array<feed_InterestCategory>;
+  selected: Array<number>;
+}
+
+/** https://core.telegram.org/constructor/inputFeedEvent */
+export interface inputFeedEvent {
+  _: "inputFeedEvent";
+  peer: InputPeer;
+  msg_id: number;
+  action: string;
+  surface: string;
+  recommendation_id?: bigint;
+  recommendation_rank?: number;
+  recommendation_role?: string;
+  kind?: string;
+  duration_ms?: number;
+  event_time?: number;
+  random_id?: bigint;
+}
+
+/** https://core.telegram.org/constructor/voipModel */
+export interface voipModel {
+  _: "voipModel";
+  document: Document;
+  version: number;
+}
+
+/** https://core.telegram.org/constructor/walletStakingInfo */
+export interface walletStakingInfo {
+  _: "walletStakingInfo";
+  halted?: true;
+  deposits_closed?: true;
+  apr: number;
+  staked: bigint;
+  available: bigint;
+  pending_ton: bigint;
+  round_closes_at: number;
+  daily_profit?: bigint;
+  monthly_profit?: bigint;
+  earned_total?: bigint;
+}
+
+/** https://core.telegram.org/constructor/walletStakingPrepared */
+export interface walletStakingPrepared {
+  _: "walletStakingPrepared";
+  destination: string;
+  value: bigint;
+  body: Uint8Array<ArrayBuffer>;
+}
+
+/** https://core.telegram.org/constructor/walletStakingActionDeposit */
+export interface walletStakingActionDeposit {
+  _: "walletStakingActionDeposit";
+}
+
+/** https://core.telegram.org/constructor/walletStakingActionWithdraw */
+export interface walletStakingActionWithdraw {
+  _: "walletStakingActionWithdraw";
+}
+
+/** https://core.telegram.org/constructor/walletStakingActionWithdrawPending */
+export interface walletStakingActionWithdrawPending {
+  _: "walletStakingActionWithdrawPending";
+}
+
+/** https://core.telegram.org/constructor/inputSimInfo */
+export interface inputSimInfo {
+  _: "inputSimInfo";
+  ambiguous?: true;
+  subscription_id?: number;
+  carrier?: string;
+  ios_token?: string;
+}
+
+/** https://core.telegram.org/constructor/inputSimBindDiagnosticSubscription */
+export interface inputSimBindDiagnosticSubscription {
+  _: "inputSimBindDiagnosticSubscription";
+  subscription_id: number;
+  slot_index?: number;
+  sim_state?: number;
+  home_mcc_mnc?: string;
+}
+
+/** https://core.telegram.org/constructor/inputSimBindDiagnosticEvent */
+export interface inputSimBindDiagnosticEvent {
+  _: "inputSimBindDiagnosticEvent";
+  sim_present?: true;
+  sim_changed?: true;
+  event_id: string;
+  correlation_id?: string;
+  trigger: string;
+  network: string;
+  client_date: number;
+  subscriptions?: Array<InputSimBindDiagnosticSubscription>;
+  active_subscription_count?: number;
+  background_seconds?: number;
+  check_duration_ms?: number;
+  reason?: string;
+  ui_event?: string;
+  local_bound_subscription_id?: number;
+  code_entry?: string;
+  retriever_result?: string;
+  retriever_error?: string;
+  cached_state_age_seconds?: number;
+  last_server_outcome?: string;
+  sim?: InputSimInfo;
+}
+
+/** https://core.telegram.org/constructor/account.simBindState */
+export interface account_simBindState {
+  _: "account.simBindState";
+  bound?: true;
+  primary?: true;
+  weak?: true;
+  required?: true;
+  restricted?: true;
+  until_date?: number;
+}
+
+/** https://core.telegram.org/constructor/feedSourcesSettings */
+export interface feedSourcesSettings {
+  _: "feedSourcesSettings";
+  exclude_archive?: true;
+  filter_ids?: Array<number>;
+}
+
+/** https://core.telegram.org/constructor/feedSettings */
+export interface feedSettings {
+  _: "feedSettings";
+  exclude_archive?: true;
+  open_added?: true;
+  expanded_view?: true;
+  filter_ids: Array<number>;
+  for_you_translate_to_lang?: string;
+  for_you_do_not_translate_langs?: Array<string>;
+}
+
+/** https://core.telegram.org/constructor/inputFeedPost */
+export interface inputFeedPost {
+  _: "inputFeedPost";
+  peer: InputPeer;
+  msg_id: number;
+}
+
+/** https://core.telegram.org/constructor/inputFeedPostText */
+export interface inputFeedPostText {
+  _: "inputFeedPostText";
+  text: TextWithEntities;
+}
+
+/** https://core.telegram.org/constructor/feed.hiddenChannel */
+export interface feed_hiddenChannel {
+  _: "feed.hiddenChannel";
+  peer: Peer;
+  hidden_at: number;
+}
+
+/** https://core.telegram.org/constructor/feed.hiddenChannels */
+export interface feed_hiddenChannels {
+  _: "feed.hiddenChannels";
+  count: number;
+  items: Array<feed_HiddenChannel>;
+  chats: Array<Chat>;
+  users: Array<User>;
+  next_offset: string;
 }
 
 /** https://core.telegram.org/method/invokeWithBusinessConnectionPrefix */
@@ -15631,6 +15940,13 @@ export interface account_toggleWebBrowserSettingsException {
 export interface account_deleteWebBrowserSettingsExceptions {
   _: "account.deleteWebBrowserSettingsExceptions";
   [R]?: account_WebBrowserSettings;
+}
+
+/** https://core.telegram.org/method/account.reportSimBindDiagnostics */
+export interface account_reportSimBindDiagnostics {
+  _: "account.reportSimBindDiagnostics";
+  events: Array<InputSimBindDiagnosticEvent>;
+  [R]?: Updates;
 }
 
 /** https://core.telegram.org/method/users.getUsers */
@@ -18437,6 +18753,27 @@ export interface messages_getTranscriptionModels {
   [R]?: Array<TranscriptionModel>;
 }
 
+/** https://core.telegram.org/method/messages.reportFeedEvents */
+export interface messages_reportFeedEvents {
+  _: "messages.reportFeedEvents";
+  events: Array<InputFeedEvent>;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/messages.reportNotSpam */
+export interface messages_reportNotSpam {
+  _: "messages.reportNotSpam";
+  peer: InputPeer;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/messages.getVoipModels */
+export interface messages_getVoipModels {
+  _: "messages.getVoipModels";
+  version: number;
+  [R]?: Array<VoipModel>;
+}
+
 /** https://core.telegram.org/method/updates.getState */
 export interface updates_getState {
   _: "updates.getState";
@@ -18886,6 +19223,7 @@ export interface channels_updateUsername {
 /** https://core.telegram.org/method/channels.joinChannel */
 export interface channels_joinChannel {
   _: "channels.joinChannel";
+  for_news?: true;
   channel: InputChannel;
   [R]?: messages_ChatInviteJoinResult;
 }
@@ -19250,6 +19588,14 @@ export interface channels_setMainProfileTab {
   [R]?: boolean;
 }
 
+/** https://core.telegram.org/method/channels.editChannelNews */
+export interface channels_editChannelNews {
+  _: "channels.editChannelNews";
+  channel: InputChannel;
+  news: boolean;
+  [R]?: Updates;
+}
+
 /** https://core.telegram.org/method/bots.sendCustomRequest */
 export interface bots_sendCustomRequest {
   _: "bots.sendCustomRequest";
@@ -19598,6 +19944,39 @@ export interface bots_setBotSettings {
   bot_to_bot_communication_mode?: boolean;
   callback_mode?: string;
   [R]?: User;
+}
+
+/** https://core.telegram.org/method/bots.getProfileWidgetQueryAnswer */
+export interface bots_getProfileWidgetQueryAnswer {
+  _: "bots.getProfileWidgetQueryAnswer";
+  bot: InputUser;
+  query_type: WidgetQueryType;
+  data: Uint8Array<ArrayBuffer>;
+  [R]?: messages_BotWidgetQueryAnswer;
+}
+
+/** https://core.telegram.org/method/bots.editProfileWidgetData */
+export interface bots_editProfileWidgetData {
+  _: "bots.editProfileWidgetData";
+  cache_time?: number;
+  public_data: string;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/bots.editProfileWidgetChatData */
+export interface bots_editProfileWidgetChatData {
+  _: "bots.editProfileWidgetChatData";
+  user_id: InputUser;
+  chat_data: string;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/bots.getProfileWidgetPublicData */
+export interface bots_getProfileWidgetPublicData {
+  _: "bots.getProfileWidgetPublicData";
+  bot: InputUser;
+  hash: bigint;
+  [R]?: messages_WidgetPublicData;
 }
 
 /** https://core.telegram.org/method/payments.getPaymentForm */
@@ -20317,6 +20696,23 @@ export interface payments_cancelStarGiftOnchainOffer {
   _: "payments.cancelStarGiftOnchainOffer";
   offer_msg_id: number;
   [R]?: payments_StarGiftOnchainOfferTx;
+}
+
+/** https://core.telegram.org/method/payments.getResaleStarGiftsMerged */
+export interface payments_getResaleStarGiftsMerged {
+  _: "payments.getResaleStarGiftsMerged";
+  sort_by_price?: true;
+  sort_by_num?: true;
+  sort_desc?: true;
+  stars_only?: true;
+  ton_only?: true;
+  attributes_hash?: bigint;
+  gift_ids: Array<bigint>;
+  attributes?: Array<StarGiftAttributeId>;
+  query?: string;
+  offset: string;
+  limit: number;
+  [R]?: payments_ResaleStarGifts;
 }
 
 /** https://core.telegram.org/method/stickers.createStickerSet */
@@ -21861,6 +22257,150 @@ export interface wallet_setCardStickers {
   [R]?: wallet_Card;
 }
 
+/** https://core.telegram.org/method/wallet.getStakingInfo */
+export interface wallet_getStakingInfo {
+  _: "wallet.getStakingInfo";
+  [R]?: wallet_StakingInfo;
+}
+
+/** https://core.telegram.org/method/wallet.stake */
+export interface wallet_stake {
+  _: "wallet.stake";
+  stake_all?: true;
+  amount: bigint;
+  [R]?: wallet_StakingPrepared;
+}
+
+/** https://core.telegram.org/method/wallet.unstake */
+export interface wallet_unstake {
+  _: "wallet.unstake";
+  withdraw_all?: true;
+  amount: bigint;
+  [R]?: wallet_StakingPrepared;
+}
+
+/** https://core.telegram.org/method/feed.getFeed */
+export interface feed_getFeed {
+  _: "feed.getFeed";
+  offset_to_max_read?: true;
+  filter_id: number;
+  settings?: FeedSourcesSettings;
+  offset_position?: FeedPosition;
+  add_offset: number;
+  limit: number;
+  max_position?: FeedPosition;
+  min_position?: FeedPosition;
+  hash: bigint;
+  [R]?: feed_FeedMessages;
+}
+
+/** https://core.telegram.org/method/feed.readFeed */
+export interface feed_readFeed {
+  _: "feed.readFeed";
+  filter_id: number;
+  max_position: FeedPosition;
+  [R]?: Updates;
+}
+
+/** https://core.telegram.org/method/feed.getForYou */
+export interface feed_getForYou {
+  _: "feed.getForYou";
+  refresh?: true;
+  query?: string;
+  limit: number;
+  [R]?: feed_ForYouFeed;
+}
+
+/** https://core.telegram.org/method/feed.getInterestCategories */
+export interface feed_getInterestCategories {
+  _: "feed.getInterestCategories";
+  hash: bigint;
+  [R]?: feed_InterestCategories;
+}
+
+/** https://core.telegram.org/method/feed.setInterestCategories */
+export interface feed_setInterestCategories {
+  _: "feed.setInterestCategories";
+  category_ids: Array<number>;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/feed.likePost */
+export interface feed_likePost {
+  _: "feed.likePost";
+  peer: InputPeer;
+  msg_id: number;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/feed.dislikePost */
+export interface feed_dislikePost {
+  _: "feed.dislikePost";
+  peer: InputPeer;
+  msg_id: number;
+  [R]?: boolean;
+}
+
+/** https://core.telegram.org/method/feed.getSponsoredMessages */
+export interface feed_getSponsoredMessages {
+  _: "feed.getSponsoredMessages";
+  for_you?: true;
+  [R]?: messages_SponsoredMessages;
+}
+
+/** https://core.telegram.org/method/feed.getSettings */
+export interface feed_getSettings {
+  _: "feed.getSettings";
+  [R]?: FeedSettings;
+}
+
+/** https://core.telegram.org/method/feed.setSelectedTab */
+export interface feed_setSelectedTab {
+  _: "feed.setSelectedTab";
+  open_added: boolean;
+  [R]?: FeedSettings;
+}
+
+/** https://core.telegram.org/method/feed.setExpandedView */
+export interface feed_setExpandedView {
+  _: "feed.setExpandedView";
+  expanded_view: boolean;
+  [R]?: FeedSettings;
+}
+
+/** https://core.telegram.org/method/feed.setForYouSettings */
+export interface feed_setForYouSettings {
+  _: "feed.setForYouSettings";
+  translate_to_lang?: string;
+  do_not_translate_langs?: Array<string>;
+  [R]?: FeedSettings;
+}
+
+/** https://core.telegram.org/method/feed.translatePosts */
+export interface feed_translatePosts {
+  _: "feed.translatePosts";
+  posts: Array<InputFeedPost>;
+  to_lang: string;
+  [R]?: messages_TranslatedText;
+}
+
+/** https://core.telegram.org/method/feed.getHiddenChannels */
+export interface feed_getHiddenChannels {
+  _: "feed.getHiddenChannels";
+  query?: string;
+  offset: string;
+  limit: number;
+  [R]?: feed_HiddenChannels;
+}
+
+/** https://core.telegram.org/method/feed.setChannelHidden */
+export interface feed_setChannelHidden {
+  _: "feed.setChannelHidden";
+  channel: InputChannel;
+  hidden: boolean;
+  [R]?: boolean;
+}
+
 export interface Types {
   "true": true_;
   "error": error;
@@ -22315,6 +22855,12 @@ export interface Types {
   "updateBotWidgetCopyQuery": updateBotWidgetCopyQuery;
   "updateMessageWidgetData": updateMessageWidgetData;
   "updateTranscribedAudioFile": updateTranscribedAudioFile;
+  "updateBotProfileWidgetQuery": updateBotProfileWidgetQuery;
+  "updateBotProfileWidgetData": updateBotProfileWidgetData;
+  "updateBotProfileWidget": updateBotProfileWidget;
+  "updateReadFeed": updateReadFeed;
+  "updateSimBindState": updateSimBindState;
+  "updateForYouSettings": updateForYouSettings;
   "updates.state": updates_state;
   "updates.differenceEmpty": updates_differenceEmpty;
   "updates.difference": updates_difference;
@@ -23565,6 +24111,7 @@ export interface Types {
   "walletTransactionPeerChannel": walletTransactionPeerChannel;
   "walletTransactionPeerTelegramGift": walletTransactionPeerTelegramGift;
   "walletTransactionPeerOnchainGift": walletTransactionPeerOnchainGift;
+  "walletTransactionPeerStaking": walletTransactionPeerStaking;
   "walletTransaction": walletTransaction;
   "wallet.transactions": wallet_transactions;
   "wallet.secretPhraseParts": wallet_secretPhraseParts;
@@ -23621,6 +24168,34 @@ export interface Types {
   "payments.starGiftOnchainOfferTx": payments_starGiftOnchainOfferTx;
   "inputAiComposeStyle": inputAiComposeStyle;
   "transcriptionModel": transcriptionModel;
+  "botProfileWidget": botProfileWidget;
+  "feedPosition": feedPosition;
+  "feed.feedMessagesNotModified": feed_feedMessagesNotModified;
+  "feed.feedMessages": feed_feedMessages;
+  "feedItemMessage": feedItemMessage;
+  "feedItemMessageGroup": feedItemMessageGroup;
+  "feedItemInterestCategories": feedItemInterestCategories;
+  "feed.forYouFeed": feed_forYouFeed;
+  "feed.interestCategory": feed_interestCategory;
+  "feed.interestCategoriesNotModified": feed_interestCategoriesNotModified;
+  "feed.interestCategories": feed_interestCategories;
+  "inputFeedEvent": inputFeedEvent;
+  "voipModel": voipModel;
+  "walletStakingInfo": walletStakingInfo;
+  "walletStakingPrepared": walletStakingPrepared;
+  "walletStakingActionDeposit": walletStakingActionDeposit;
+  "walletStakingActionWithdraw": walletStakingActionWithdraw;
+  "walletStakingActionWithdrawPending": walletStakingActionWithdrawPending;
+  "inputSimInfo": inputSimInfo;
+  "inputSimBindDiagnosticSubscription": inputSimBindDiagnosticSubscription;
+  "inputSimBindDiagnosticEvent": inputSimBindDiagnosticEvent;
+  "account.simBindState": account_simBindState;
+  "feedSourcesSettings": feedSourcesSettings;
+  "feedSettings": feedSettings;
+  "inputFeedPost": inputFeedPost;
+  "inputFeedPostText": inputFeedPostText;
+  "feed.hiddenChannel": feed_hiddenChannel;
+  "feed.hiddenChannels": feed_hiddenChannels;
 }
 
 export interface Functions<T = Function> {
@@ -23797,6 +24372,7 @@ export interface Functions<T = Function> {
   "account.updateWebBrowserSettings": account_updateWebBrowserSettings;
   "account.toggleWebBrowserSettingsException": account_toggleWebBrowserSettingsException;
   "account.deleteWebBrowserSettingsExceptions": account_deleteWebBrowserSettingsExceptions;
+  "account.reportSimBindDiagnostics": account_reportSimBindDiagnostics;
   "users.getUsers": users_getUsers;
   "users.getFullUser": users_getFullUser;
   "users.setSecureValueErrors": users_setSecureValueErrors;
@@ -24105,6 +24681,9 @@ export interface Functions<T = Function> {
   "messages.getTranscriptionLangs": messages_getTranscriptionLangs;
   "messages.inviteUsersToBot": messages_inviteUsersToBot;
   "messages.getTranscriptionModels": messages_getTranscriptionModels;
+  "messages.reportFeedEvents": messages_reportFeedEvents;
+  "messages.reportNotSpam": messages_reportNotSpam;
+  "messages.getVoipModels": messages_getVoipModels;
   "updates.getState": updates_getState;
   "updates.getDifference": updates_getDifference;
   "updates.getChannelDifference": updates_getChannelDifference;
@@ -24204,6 +24783,7 @@ export interface Functions<T = Function> {
   "channels.getMessageAuthor": channels_getMessageAuthor;
   "channels.checkSearchPostsFlood": channels_checkSearchPostsFlood;
   "channels.setMainProfileTab": channels_setMainProfileTab;
+  "channels.editChannelNews": channels_editChannelNews;
   "bots.sendCustomRequest": bots_sendCustomRequest;
   "bots.answerWebhookJSONQuery": bots_answerWebhookJSONQuery;
   "bots.setBotCommands": bots_setBotCommands;
@@ -24245,6 +24825,10 @@ export interface Functions<T = Function> {
   "bots.addUsername": bots_addUsername;
   "bots.removeUsername": bots_removeUsername;
   "bots.setBotSettings": bots_setBotSettings;
+  "bots.getProfileWidgetQueryAnswer": bots_getProfileWidgetQueryAnswer;
+  "bots.editProfileWidgetData": bots_editProfileWidgetData;
+  "bots.editProfileWidgetChatData": bots_editProfileWidgetChatData;
+  "bots.getProfileWidgetPublicData": bots_getProfileWidgetPublicData;
   "payments.getPaymentForm": payments_getPaymentForm;
   "payments.getPaymentReceipt": payments_getPaymentReceipt;
   "payments.validateRequestedInfo": payments_validateRequestedInfo;
@@ -24329,6 +24913,7 @@ export interface Functions<T = Function> {
   "payments.acceptStarGiftOnchainOffer": payments_acceptStarGiftOnchainOffer;
   "payments.declineStarGiftOnchainOffer": payments_declineStarGiftOnchainOffer;
   "payments.cancelStarGiftOnchainOffer": payments_cancelStarGiftOnchainOffer;
+  "payments.getResaleStarGiftsMerged": payments_getResaleStarGiftsMerged;
   "stickers.createStickerSet": stickers_createStickerSet;
   "stickers.removeStickerFromSet": stickers_removeStickerFromSet;
   "stickers.changeStickerPosition": stickers_changeStickerPosition;
@@ -24507,6 +25092,24 @@ export interface Functions<T = Function> {
   "wallet.tonConnectCloseSession": wallet_tonConnectCloseSession;
   "wallet.tonConnectGetSessions": wallet_tonConnectGetSessions;
   "wallet.setCardStickers": wallet_setCardStickers;
+  "wallet.getStakingInfo": wallet_getStakingInfo;
+  "wallet.stake": wallet_stake;
+  "wallet.unstake": wallet_unstake;
+  "feed.getFeed": feed_getFeed;
+  "feed.readFeed": feed_readFeed;
+  "feed.getForYou": feed_getForYou;
+  "feed.getInterestCategories": feed_getInterestCategories;
+  "feed.setInterestCategories": feed_setInterestCategories;
+  "feed.likePost": feed_likePost;
+  "feed.dislikePost": feed_dislikePost;
+  "feed.getSponsoredMessages": feed_getSponsoredMessages;
+  "feed.getSettings": feed_getSettings;
+  "feed.setSelectedTab": feed_setSelectedTab;
+  "feed.setExpandedView": feed_setExpandedView;
+  "feed.setForYouSettings": feed_setForYouSettings;
+  "feed.translatePosts": feed_translatePosts;
+  "feed.getHiddenChannels": feed_getHiddenChannels;
+  "feed.setChannelHidden": feed_setChannelHidden;
 }
 
 export interface Enums {
@@ -25180,6 +25783,27 @@ export interface Enums {
   "payments.StarGiftOnchainOfferTx": payments_StarGiftOnchainOfferTx;
   "InputAiComposeStyle": InputAiComposeStyle;
   "TranscriptionModel": TranscriptionModel;
+  "BotProfileWidget": BotProfileWidget;
+  "FeedPosition": FeedPosition;
+  "feed.FeedMessages": feed_FeedMessages;
+  "FeedItem": FeedItem;
+  "feed.ForYouFeed": feed_ForYouFeed;
+  "feed.InterestCategory": feed_InterestCategory;
+  "feed.InterestCategories": feed_InterestCategories;
+  "InputFeedEvent": InputFeedEvent;
+  "VoipModel": VoipModel;
+  "wallet.StakingInfo": wallet_StakingInfo;
+  "wallet.StakingPrepared": wallet_StakingPrepared;
+  "WalletStakingAction": WalletStakingAction;
+  "InputSimInfo": InputSimInfo;
+  "InputSimBindDiagnosticSubscription": InputSimBindDiagnosticSubscription;
+  "InputSimBindDiagnosticEvent": InputSimBindDiagnosticEvent;
+  "account.SimBindState": account_SimBindState;
+  "FeedSourcesSettings": FeedSourcesSettings;
+  "FeedSettings": FeedSettings;
+  "InputFeedPost": InputFeedPost;
+  "feed.HiddenChannel": feed_HiddenChannel;
+  "feed.HiddenChannels": feed_HiddenChannels;
 }
 
 export type AnyType = Types[keyof Types];
@@ -25350,7 +25974,7 @@ export type messages_AffectedHistory = messages_affectedHistory;
 export type MessagesFilter = inputMessagesFilterEmpty | inputMessagesFilterPhotos | inputMessagesFilterVideo | inputMessagesFilterPhotoVideo | inputMessagesFilterDocument | inputMessagesFilterUrl | inputMessagesFilterGif | inputMessagesFilterVoice | inputMessagesFilterMusic | inputMessagesFilterChatPhotos | inputMessagesFilterPhoneCalls | inputMessagesFilterRoundVoice | inputMessagesFilterRoundVideo | inputMessagesFilterMyMentions | inputMessagesFilterGeo | inputMessagesFilterContacts | inputMessagesFilterPinned | inputMessagesFilterPoll;
 
 /** https://core.telegram.org/type/Update */
-export type Update = updateNewMessage | updateMessageID | updateDeleteMessages | updateUserTyping | updateChatUserTyping | updateChatParticipants | updateUserStatus | updateUserName | updateNewAuthorization | updateNewEncryptedMessage | updateEncryptedChatTyping | updateEncryption | updateEncryptedMessagesRead | updateChatParticipantAdd | updateChatParticipantDelete | updateDcOptions | updateNotifySettings | updateServiceNotification | updatePrivacy | updateUserPhone | updateReadHistoryInbox | updateReadHistoryOutbox | updateWebPage | updateReadMessagesContents | updateChannelTooLong | updateChannel | updateNewChannelMessage | updateReadChannelInbox | updateDeleteChannelMessages | updateChannelMessageViews | updateChatParticipantAdmin | updateNewStickerSet | updateStickerSetsOrder | updateStickerSets | updateSavedGifs | updateBotInlineQuery | updateBotInlineSend | updateEditChannelMessage | updateBotCallbackQuery | updateEditMessage | updateInlineBotCallbackQuery | updateReadChannelOutbox | updateDraftMessage | updateReadFeaturedStickers | updateRecentStickers | updateConfig | updatePtsChanged | updateChannelWebPage | updateDialogPinned | updatePinnedDialogs | updateBotWebhookJSON | updateBotWebhookJSONQuery | updateBotShippingQuery | updateBotPrecheckoutQuery | updatePhoneCall | updateLangPackTooLong | updateLangPack | updateFavedStickers | updateChannelReadMessagesContents | updateContactsReset | updateChannelAvailableMessages | updateDialogUnreadMark | updateMessagePoll | updateChatDefaultBannedRights | updateFolderPeers | updatePeerSettings | updatePeerLocated | updateNewScheduledMessage | updateDeleteScheduledMessages | updateTheme | updateGeoLiveViewed | updateLoginToken | updateMessagePollVote | updateDialogFilter | updateDialogFilterOrder | updateDialogFilters | updatePhoneCallSignalingData | updateChannelMessageForwards | updateReadChannelDiscussionInbox | updateReadChannelDiscussionOutbox | updatePeerBlocked | updateChannelUserTyping | updatePinnedMessages | updatePinnedChannelMessages | updateChat | updateGroupCallParticipants | updateGroupCall | updatePeerHistoryTTL | updateChatParticipant | updateChannelParticipant | updateBotStopped | updateGroupCallConnection | updateBotCommands | updatePendingJoinRequests | updateBotChatInviteRequester | updateMessageReactions | updateAttachMenuBots | updateWebViewResultSent | updateBotMenuButton | updateSavedRingtones | updateTranscribedAudio | updateReadFeaturedEmojiStickers | updateUserEmojiStatus | updateRecentEmojiStatuses | updateRecentReactions | updateMoveStickerSetToTop | updateMessageExtendedMedia | updateUser | updateAutoSaveSettings | updateStory | updateReadStories | updateStoryID | updateStoriesStealthMode | updateSentStoryReaction | updateBotChatBoost | updateChannelViewForumAsMessages | updatePeerWallpaper | updateBotMessageReaction | updateBotMessageReactions | updateSavedDialogPinned | updatePinnedSavedDialogs | updateSavedReactionTags | updateSmsJob | updateQuickReplies | updateNewQuickReply | updateDeleteQuickReply | updateQuickReplyMessage | updateDeleteQuickReplyMessages | updateBotBusinessConnect | updateBotNewBusinessMessage | updateBotEditBusinessMessage | updateBotDeleteBusinessMessage | updateNewStoryReaction | updateStarsBalance | updateBusinessBotCallbackQuery | updateStarsRevenueStatus | updateBotPurchasedPaidMedia | updatePaidReactionPrivacy | updateSentPhoneCode | updateGroupCallChainBlocks | updateReadMonoForumInbox | updateReadMonoForumOutbox | updateMonoForumNoPaidException | updateGroupCallMessage | updateGroupCallEncryptedMessage | updatePinnedForumTopic | updatePinnedForumTopics | updateDeleteGroupCallMessages | updateStarGiftAuctionState | updateStarGiftAuctionUserState | updateEmojiGameInfo | updateStarGiftCraftFail | updateChatParticipantRank | updateManagedBot | updateBotGuestChatQuery | updateAiComposeTones | updateJoinChatWebViewDecision | updateNewBotConnection | updateWebBrowserSettings | updateWebBrowserException | updateNewEphemeralMessage | updateDeleteEphemeralMessages | updateEditEphemeralMessage | updateEphemeralBotCallbackQuery | updateBotStarsSubscription | updateWalletState | updateSentWalletTransaction | updateWalletGaslessInfo | updateWalletTonConnectSession | updateWalletTonConnectPendingDisconnect | updateEditForumTopic | updateBotWidgetQuery | updateInlineBotWidgetQuery | updateBotWidgetCopyQuery | updateMessageWidgetData | updateTranscribedAudioFile;
+export type Update = updateNewMessage | updateMessageID | updateDeleteMessages | updateUserTyping | updateChatUserTyping | updateChatParticipants | updateUserStatus | updateUserName | updateNewAuthorization | updateNewEncryptedMessage | updateEncryptedChatTyping | updateEncryption | updateEncryptedMessagesRead | updateChatParticipantAdd | updateChatParticipantDelete | updateDcOptions | updateNotifySettings | updateServiceNotification | updatePrivacy | updateUserPhone | updateReadHistoryInbox | updateReadHistoryOutbox | updateWebPage | updateReadMessagesContents | updateChannelTooLong | updateChannel | updateNewChannelMessage | updateReadChannelInbox | updateDeleteChannelMessages | updateChannelMessageViews | updateChatParticipantAdmin | updateNewStickerSet | updateStickerSetsOrder | updateStickerSets | updateSavedGifs | updateBotInlineQuery | updateBotInlineSend | updateEditChannelMessage | updateBotCallbackQuery | updateEditMessage | updateInlineBotCallbackQuery | updateReadChannelOutbox | updateDraftMessage | updateReadFeaturedStickers | updateRecentStickers | updateConfig | updatePtsChanged | updateChannelWebPage | updateDialogPinned | updatePinnedDialogs | updateBotWebhookJSON | updateBotWebhookJSONQuery | updateBotShippingQuery | updateBotPrecheckoutQuery | updatePhoneCall | updateLangPackTooLong | updateLangPack | updateFavedStickers | updateChannelReadMessagesContents | updateContactsReset | updateChannelAvailableMessages | updateDialogUnreadMark | updateMessagePoll | updateChatDefaultBannedRights | updateFolderPeers | updatePeerSettings | updatePeerLocated | updateNewScheduledMessage | updateDeleteScheduledMessages | updateTheme | updateGeoLiveViewed | updateLoginToken | updateMessagePollVote | updateDialogFilter | updateDialogFilterOrder | updateDialogFilters | updatePhoneCallSignalingData | updateChannelMessageForwards | updateReadChannelDiscussionInbox | updateReadChannelDiscussionOutbox | updatePeerBlocked | updateChannelUserTyping | updatePinnedMessages | updatePinnedChannelMessages | updateChat | updateGroupCallParticipants | updateGroupCall | updatePeerHistoryTTL | updateChatParticipant | updateChannelParticipant | updateBotStopped | updateGroupCallConnection | updateBotCommands | updatePendingJoinRequests | updateBotChatInviteRequester | updateMessageReactions | updateAttachMenuBots | updateWebViewResultSent | updateBotMenuButton | updateSavedRingtones | updateTranscribedAudio | updateReadFeaturedEmojiStickers | updateUserEmojiStatus | updateRecentEmojiStatuses | updateRecentReactions | updateMoveStickerSetToTop | updateMessageExtendedMedia | updateUser | updateAutoSaveSettings | updateStory | updateReadStories | updateStoryID | updateStoriesStealthMode | updateSentStoryReaction | updateBotChatBoost | updateChannelViewForumAsMessages | updatePeerWallpaper | updateBotMessageReaction | updateBotMessageReactions | updateSavedDialogPinned | updatePinnedSavedDialogs | updateSavedReactionTags | updateSmsJob | updateQuickReplies | updateNewQuickReply | updateDeleteQuickReply | updateQuickReplyMessage | updateDeleteQuickReplyMessages | updateBotBusinessConnect | updateBotNewBusinessMessage | updateBotEditBusinessMessage | updateBotDeleteBusinessMessage | updateNewStoryReaction | updateStarsBalance | updateBusinessBotCallbackQuery | updateStarsRevenueStatus | updateBotPurchasedPaidMedia | updatePaidReactionPrivacy | updateSentPhoneCode | updateGroupCallChainBlocks | updateReadMonoForumInbox | updateReadMonoForumOutbox | updateMonoForumNoPaidException | updateGroupCallMessage | updateGroupCallEncryptedMessage | updatePinnedForumTopic | updatePinnedForumTopics | updateDeleteGroupCallMessages | updateStarGiftAuctionState | updateStarGiftAuctionUserState | updateEmojiGameInfo | updateStarGiftCraftFail | updateChatParticipantRank | updateManagedBot | updateBotGuestChatQuery | updateAiComposeTones | updateJoinChatWebViewDecision | updateNewBotConnection | updateWebBrowserSettings | updateWebBrowserException | updateNewEphemeralMessage | updateDeleteEphemeralMessages | updateEditEphemeralMessage | updateEphemeralBotCallbackQuery | updateBotStarsSubscription | updateWalletState | updateSentWalletTransaction | updateWalletGaslessInfo | updateWalletTonConnectSession | updateWalletTonConnectPendingDisconnect | updateEditForumTopic | updateBotWidgetQuery | updateInlineBotWidgetQuery | updateBotWidgetCopyQuery | updateMessageWidgetData | updateTranscribedAudioFile | updateBotProfileWidgetQuery | updateBotProfileWidgetData | updateBotProfileWidget | updateReadFeed | updateSimBindState | updateForYouSettings;
 
 /** https://core.telegram.org/type/updates.State */
 export type updates_State = updates_state;
@@ -27078,7 +27702,7 @@ export type WalletUserAddress = walletUserAddress;
 export type wallet_UserAddresses = wallet_userAddresses;
 
 /** https://core.telegram.org/type/WalletTransactionPeer */
-export type WalletTransactionPeer = walletTransactionPeerUser | walletTransactionPeerAddress | walletTransactionPeerOnramp | walletTransactionPeerUnsupported | walletTransactionPeerChannel | walletTransactionPeerTelegramGift | walletTransactionPeerOnchainGift;
+export type WalletTransactionPeer = walletTransactionPeerUser | walletTransactionPeerAddress | walletTransactionPeerOnramp | walletTransactionPeerUnsupported | walletTransactionPeerChannel | walletTransactionPeerTelegramGift | walletTransactionPeerOnchainGift | walletTransactionPeerStaking;
 
 /** https://core.telegram.org/type/WalletTransaction */
 export type WalletTransaction = walletTransaction;
@@ -27199,6 +27823,69 @@ export type InputAiComposeStyle = inputAiComposeStyle;
 
 /** https://core.telegram.org/type/TranscriptionModel */
 export type TranscriptionModel = transcriptionModel;
+
+/** https://core.telegram.org/type/BotProfileWidget */
+export type BotProfileWidget = botProfileWidget;
+
+/** https://core.telegram.org/type/FeedPosition */
+export type FeedPosition = feedPosition;
+
+/** https://core.telegram.org/type/feed.FeedMessages */
+export type feed_FeedMessages = feed_feedMessagesNotModified | feed_feedMessages;
+
+/** https://core.telegram.org/type/FeedItem */
+export type FeedItem = feedItemMessage | feedItemMessageGroup | feedItemInterestCategories;
+
+/** https://core.telegram.org/type/feed.ForYouFeed */
+export type feed_ForYouFeed = feed_forYouFeed;
+
+/** https://core.telegram.org/type/feed.InterestCategory */
+export type feed_InterestCategory = feed_interestCategory;
+
+/** https://core.telegram.org/type/feed.InterestCategories */
+export type feed_InterestCategories = feed_interestCategoriesNotModified | feed_interestCategories;
+
+/** https://core.telegram.org/type/InputFeedEvent */
+export type InputFeedEvent = inputFeedEvent;
+
+/** https://core.telegram.org/type/VoipModel */
+export type VoipModel = voipModel;
+
+/** https://core.telegram.org/type/wallet.StakingInfo */
+export type wallet_StakingInfo = walletStakingInfo;
+
+/** https://core.telegram.org/type/wallet.StakingPrepared */
+export type wallet_StakingPrepared = walletStakingPrepared;
+
+/** https://core.telegram.org/type/WalletStakingAction */
+export type WalletStakingAction = walletStakingActionDeposit | walletStakingActionWithdraw | walletStakingActionWithdrawPending;
+
+/** https://core.telegram.org/type/InputSimInfo */
+export type InputSimInfo = inputSimInfo;
+
+/** https://core.telegram.org/type/InputSimBindDiagnosticSubscription */
+export type InputSimBindDiagnosticSubscription = inputSimBindDiagnosticSubscription;
+
+/** https://core.telegram.org/type/InputSimBindDiagnosticEvent */
+export type InputSimBindDiagnosticEvent = inputSimBindDiagnosticEvent;
+
+/** https://core.telegram.org/type/account.SimBindState */
+export type account_SimBindState = account_simBindState;
+
+/** https://core.telegram.org/type/FeedSourcesSettings */
+export type FeedSourcesSettings = feedSourcesSettings;
+
+/** https://core.telegram.org/type/FeedSettings */
+export type FeedSettings = feedSettings;
+
+/** https://core.telegram.org/type/InputFeedPost */
+export type InputFeedPost = inputFeedPost | inputFeedPostText;
+
+/** https://core.telegram.org/type/feed.HiddenChannel */
+export type feed_HiddenChannel = feed_hiddenChannel;
+
+/** https://core.telegram.org/type/feed.HiddenChannels */
+export type feed_HiddenChannels = feed_hiddenChannels;
 
 export const schema = Object.freeze({
   definitions: {
@@ -29302,6 +29989,7 @@ export const schema = Object.freeze({
         ["pinned", "flags.2?true"],
         ["unread_mark", "flags.3?true"],
         ["view_forum_as_messages", "flags.6?true"],
+        ["spam", "flags.7?true"],
         ["peer", "Peer"],
         ["top_message", "int"],
         ["read_inbox_max_id", "int"],
@@ -29577,6 +30265,7 @@ export const schema = Object.freeze({
         ["request_chat_broadcast", "flags.10?true"],
         ["business_bot_paused", "flags.11?true"],
         ["business_bot_can_reply", "flags.12?true"],
+        ["spam", "flags.21?true"],
         ["geo_distance", "flags.6?int"],
         ["request_chat_title", "flags.9?string"],
         ["request_chat_date", "flags.9?int"],
@@ -29670,7 +30359,7 @@ export const schema = Object.freeze({
       "ReportReason",
     ],
     userFull: [
-      0xB90C2AFD,
+      0x12C774AD,
       [
         ["flags", "#"],
         ["blocked", "flags.0?true"],
@@ -29734,6 +30423,7 @@ export const schema = Object.freeze({
         ["bot_manager_id", "flags2.25?long"],
         ["wallet_card", "flags2.19?wallet.Card"],
         ["share_theme", "flags2.27?ShareTheme"],
+        ["bot_profile_widget", "flags2.28?BotProfileWidget"],
       ],
       "UserFull",
     ],
@@ -30234,13 +30924,14 @@ export const schema = Object.freeze({
       "Update",
     ],
     updateChannelTooLong: [
-      0x0F4E4E5A,
+      0x97926E24,
       [
         ["flags", "#"],
         ["channel_id", "long"],
         ["pts", "flags.0?int"],
         ["last_msg_id", "flags.1?int"],
         ["last_msg_date", "flags.1?int"],
+        ["last_message", "flags.2?Message"],
       ],
       "Update",
     ],
@@ -31602,6 +32293,60 @@ export const schema = Object.freeze({
         ["pending", "flags.0?true"],
         ["transcription_id", "long"],
         ["text", "string"],
+      ],
+      "Update",
+    ],
+    updateBotProfileWidgetQuery: [
+      0xA9E0F526,
+      [
+        ["flags", "#"],
+        ["query_id", "long"],
+        ["query_type", "WidgetQueryType"],
+        ["user_id", "long"],
+        ["data", "bytes"],
+        ["wallet_card", "flags.0?wallet.Card"],
+      ],
+      "Update",
+    ],
+    updateBotProfileWidgetData: [
+      0xE8C61AA8,
+      [
+        ["bot_id", "long"],
+        ["chat_data", "string"],
+      ],
+      "Update",
+    ],
+    updateBotProfileWidget: [
+      0x8ECBFBED,
+      [
+        ["flags", "#"],
+        ["bot_id", "long"],
+        ["widget", "flags.0?BotProfileWidget"],
+      ],
+      "Update",
+    ],
+    updateReadFeed: [
+      0x74585FB1,
+      [
+        ["flags", "#"],
+        ["filter_id", "int"],
+        ["max_position", "FeedPosition"],
+        ["unread_count", "flags.0?int"],
+        ["unread_muted_count", "flags.0?int"],
+      ],
+      "Update",
+    ],
+    updateSimBindState: [
+      0xC5ADBAC5,
+      [
+        ["state", "account.SimBindState"],
+      ],
+      "Update",
+    ],
+    updateForYouSettings: [
+      0xB61725AE,
+      [
+        ["settings", "FeedSettings"],
       ],
       "Update",
     ],
@@ -38226,12 +38971,13 @@ export const schema = Object.freeze({
       "SponsoredMessage",
     ],
     "messages.sponsoredMessages": [
-      0xFFDA656D,
+      0x9AA4CE9F,
       [
         ["flags", "#"],
         ["posts_between", "flags.0?int"],
         ["start_delay", "flags.1?int"],
         ["between_delay", "flags.2?int"],
+        ["first_after_posts", "flags.3?int"],
         ["messages", "Vector<SponsoredMessage>"],
         ["chats", "Vector<Chat>"],
         ["users", "Vector<User>"],
@@ -41050,6 +41796,7 @@ export const schema = Object.freeze({
         ["limited_per_user", "flags.8?true"],
         ["peer_color_available", "flags.10?true"],
         ["auction", "flags.11?true"],
+        ["new", "flags.14?true"],
         ["id", "long"],
         ["sticker", "Document"],
         ["stars", "long"],
@@ -42177,7 +42924,7 @@ export const schema = Object.freeze({
       "KeyboardButtonStyle",
     ],
     inputMessageReadMetric: [
-      0x402B4495,
+      0xEA8FC40D,
       [
         ["msg_id", "int"],
         ["view_id", "long"],
@@ -42185,6 +42932,12 @@ export const schema = Object.freeze({
         ["active_time_in_view_ms", "int"],
         ["height_to_viewport_ratio_permille", "int"],
         ["seen_range_ratio_permille", "int"],
+        ["flags", "#"],
+        ["recommendation_id", "flags.0?long"],
+        ["recommendation_rank", "flags.1?int"],
+        ["recommendation_role", "flags.2?string"],
+        ["surface", "flags.3?string"],
+        ["event_time", "flags.4?int"],
       ],
       "InputMessageReadMetric",
     ],
@@ -42910,6 +43663,13 @@ export const schema = Object.freeze({
       ],
       "WalletTransactionPeer",
     ],
+    walletTransactionPeerStaking: [
+      0x9F7783F7,
+      [
+        ["action", "WalletStakingAction"],
+      ],
+      "WalletTransactionPeer",
+    ],
     walletTransaction: [
       0x952DC143,
       [
@@ -43444,6 +44204,288 @@ export const schema = Object.freeze({
         ["version", "int"],
       ],
       "TranscriptionModel",
+    ],
+    botProfileWidget: [
+      0x7C1A8022,
+      [
+        ["flags", "#"],
+        ["can_query", "flags.0?true"],
+        ["background_query", "flags.1?true"],
+        ["payload", "bytes"],
+        ["public_data", "flags.2?string"],
+        ["public_data_hash", "flags.2?long"],
+        ["chat_data", "flags.3?string"],
+      ],
+      "BotProfileWidget",
+    ],
+    feedPosition: [
+      0x5059DC73,
+      [
+        ["date", "int"],
+        ["peer", "Peer"],
+        ["id", "int"],
+      ],
+      "FeedPosition",
+    ],
+    "feed.feedMessagesNotModified": [
+      0xC7A196E2,
+      [
+        ["settings", "FeedSettings"],
+      ],
+      "feed.FeedMessages",
+    ],
+    "feed.feedMessages": [
+      0xB5704D14,
+      [
+        ["flags", "#"],
+        ["settings", "FeedSettings"],
+        ["max_position", "flags.0?FeedPosition"],
+        ["min_position", "flags.1?FeedPosition"],
+        ["read_max_position", "flags.2?FeedPosition"],
+        ["messages", "Vector<Message>"],
+        ["chats", "Vector<Chat>"],
+        ["users", "Vector<User>"],
+      ],
+      "feed.FeedMessages",
+    ],
+    feedItemMessage: [
+      0x7E73B3A5,
+      [
+        ["message", "Message"],
+      ],
+      "FeedItem",
+    ],
+    feedItemMessageGroup: [
+      0x652F4C71,
+      [
+        ["messages", "Vector<Message>"],
+      ],
+      "FeedItem",
+    ],
+    feedItemInterestCategories: [
+      0x6BE7187B,
+      [],
+      "FeedItem",
+    ],
+    "feed.forYouFeed": [
+      0xBEA16EBD,
+      [
+        ["flags", "#"],
+        ["items", "Vector<FeedItem>"],
+        ["chats", "Vector<Chat>"],
+        ["users", "Vector<User>"],
+        ["recommendation_id", "flags.0?long"],
+      ],
+      "feed.ForYouFeed",
+    ],
+    "feed.interestCategory": [
+      0x6C4666E3,
+      [
+        ["flags", "#"],
+        ["id", "int"],
+        ["title", "string"],
+        ["emoji", "flags.0?string"],
+        ["emoji_document_id", "flags.1?long"],
+      ],
+      "feed.InterestCategory",
+    ],
+    "feed.interestCategoriesNotModified": [
+      0x79CF2195,
+      [],
+      "feed.InterestCategories",
+    ],
+    "feed.interestCategories": [
+      0xECB62FA0,
+      [
+        ["categories", "Vector<feed.InterestCategory>"],
+        ["selected", "Vector<int>"],
+      ],
+      "feed.InterestCategories",
+    ],
+    inputFeedEvent: [
+      0x6F89170E,
+      [
+        ["peer", "InputPeer"],
+        ["msg_id", "int"],
+        ["action", "string"],
+        ["surface", "string"],
+        ["flags", "#"],
+        ["recommendation_id", "flags.0?long"],
+        ["recommendation_rank", "flags.1?int"],
+        ["recommendation_role", "flags.2?string"],
+        ["kind", "flags.3?string"],
+        ["duration_ms", "flags.4?int"],
+        ["event_time", "flags.5?int"],
+        ["random_id", "flags.6?long"],
+      ],
+      "InputFeedEvent",
+    ],
+    voipModel: [
+      0x1736AECE,
+      [
+        ["document", "Document"],
+        ["version", "int"],
+      ],
+      "VoipModel",
+    ],
+    walletStakingInfo: [
+      0xD90A0D4A,
+      [
+        ["flags", "#"],
+        ["halted", "flags.0?true"],
+        ["deposits_closed", "flags.1?true"],
+        ["apr", "double"],
+        ["staked", "long"],
+        ["available", "long"],
+        ["pending_ton", "long"],
+        ["round_closes_at", "int"],
+        ["daily_profit", "flags.2?long"],
+        ["monthly_profit", "flags.3?long"],
+        ["earned_total", "flags.4?long"],
+      ],
+      "wallet.StakingInfo",
+    ],
+    walletStakingPrepared: [
+      0x3EA23FAF,
+      [
+        ["destination", "string"],
+        ["value", "long"],
+        ["body", "bytes"],
+      ],
+      "wallet.StakingPrepared",
+    ],
+    walletStakingActionDeposit: [
+      0x55B9ED3B,
+      [],
+      "WalletStakingAction",
+    ],
+    walletStakingActionWithdraw: [
+      0x0F18BD73,
+      [],
+      "WalletStakingAction",
+    ],
+    walletStakingActionWithdrawPending: [
+      0x34E46CA8,
+      [],
+      "WalletStakingAction",
+    ],
+    inputSimInfo: [
+      0xAA73CFFF,
+      [
+        ["flags", "#"],
+        ["ambiguous", "flags.1?true"],
+        ["subscription_id", "flags.0?int"],
+        ["carrier", "flags.2?string"],
+        ["ios_token", "flags.3?string"],
+      ],
+      "InputSimInfo",
+    ],
+    inputSimBindDiagnosticSubscription: [
+      0x24ECE61C,
+      [
+        ["flags", "#"],
+        ["subscription_id", "int"],
+        ["slot_index", "flags.0?int"],
+        ["sim_state", "flags.1?int"],
+        ["home_mcc_mnc", "flags.2?string"],
+      ],
+      "InputSimBindDiagnosticSubscription",
+    ],
+    inputSimBindDiagnosticEvent: [
+      0xCA57B6F6,
+      [
+        ["flags", "#"],
+        ["sim_present", "flags.11?true"],
+        ["sim_changed", "flags.12?true"],
+        ["event_id", "string"],
+        ["correlation_id", "flags.14?string"],
+        ["trigger", "string"],
+        ["network", "string"],
+        ["client_date", "int"],
+        ["subscriptions", "flags.0?Vector<InputSimBindDiagnosticSubscription>"],
+        ["active_subscription_count", "flags.1?int"],
+        ["background_seconds", "flags.2?int"],
+        ["check_duration_ms", "flags.3?int"],
+        ["reason", "flags.4?string"],
+        ["ui_event", "flags.5?string"],
+        ["local_bound_subscription_id", "flags.6?int"],
+        ["code_entry", "flags.7?string"],
+        ["retriever_result", "flags.8?string"],
+        ["retriever_error", "flags.15?string"],
+        ["cached_state_age_seconds", "flags.9?int"],
+        ["last_server_outcome", "flags.10?string"],
+        ["sim", "flags.13?InputSimInfo"],
+      ],
+      "InputSimBindDiagnosticEvent",
+    ],
+    "account.simBindState": [
+      0x0EA80490,
+      [
+        ["flags", "#"],
+        ["bound", "flags.0?true"],
+        ["primary", "flags.1?true"],
+        ["weak", "flags.2?true"],
+        ["required", "flags.4?true"],
+        ["restricted", "flags.5?true"],
+        ["until_date", "flags.3?int"],
+      ],
+      "account.SimBindState",
+    ],
+    feedSourcesSettings: [
+      0x13E71CBC,
+      [
+        ["flags", "#"],
+        ["exclude_archive", "flags.0?true"],
+        ["filter_ids", "flags.1?Vector<int>"],
+      ],
+      "FeedSourcesSettings",
+    ],
+    feedSettings: [
+      0x721251FE,
+      [
+        ["flags", "#"],
+        ["exclude_archive", "flags.0?true"],
+        ["open_added", "flags.1?true"],
+        ["expanded_view", "flags.4?true"],
+        ["filter_ids", "Vector<int>"],
+        ["for_you_translate_to_lang", "flags.2?string"],
+        ["for_you_do_not_translate_langs", "flags.3?Vector<string>"],
+      ],
+      "FeedSettings",
+    ],
+    inputFeedPost: [
+      0x86083459,
+      [
+        ["peer", "InputPeer"],
+        ["msg_id", "int"],
+      ],
+      "InputFeedPost",
+    ],
+    inputFeedPostText: [
+      0xEBBCCFCE,
+      [
+        ["text", "TextWithEntities"],
+      ],
+      "InputFeedPost",
+    ],
+    "feed.hiddenChannel": [
+      0xB1E5B0C4,
+      [
+        ["peer", "Peer"],
+        ["hidden_at", "int"],
+      ],
+      "feed.HiddenChannel",
+    ],
+    "feed.hiddenChannels": [
+      0x0A5C48FA,
+      [
+        ["count", "int"],
+        ["items", "Vector<feed.HiddenChannel>"],
+        ["chats", "Vector<Chat>"],
+        ["users", "Vector<User>"],
+        ["next_offset", "string"],
+      ],
+      "feed.HiddenChannels",
     ],
     invokeWithBusinessConnectionPrefix: [
       0xDD289F8E,
@@ -44797,6 +45839,13 @@ export const schema = Object.freeze({
       0x86A0765D,
       [],
       "account.WebBrowserSettings",
+    ],
+    "account.reportSimBindDiagnostics": [
+      0x012573E2,
+      [
+        ["events", "Vector<InputSimBindDiagnosticEvent>"],
+      ],
+      "Updates",
     ],
     "users.getUsers": [
       0x0D91A548,
@@ -47705,6 +48754,27 @@ export const schema = Object.freeze({
       ],
       "Vector<TranscriptionModel>",
     ],
+    "messages.reportFeedEvents": [
+      0xE4A2D5D0,
+      [
+        ["events", "Vector<InputFeedEvent>"],
+      ],
+      "Bool",
+    ],
+    "messages.reportNotSpam": [
+      0xCBC097BB,
+      [
+        ["peer", "InputPeer"],
+      ],
+      "Bool",
+    ],
+    "messages.getVoipModels": [
+      0x208DE40B,
+      [
+        ["version", "int"],
+      ],
+      "Vector<VoipModel>",
+    ],
     "updates.getState": [
       0xEDD4882A,
       [],
@@ -48150,8 +49220,10 @@ export const schema = Object.freeze({
       "Bool",
     ],
     "channels.joinChannel": [
-      0x7F6A1E22,
+      0x416CB50C,
       [
+        ["flags", "#"],
+        ["for_news", "flags.0?true"],
         ["channel", "InputChannel"],
       ],
       "messages.ChatInviteJoinResult",
@@ -48526,6 +49598,14 @@ export const schema = Object.freeze({
       ],
       "Bool",
     ],
+    "channels.editChannelNews": [
+      0xD704F985,
+      [
+        ["channel", "InputChannel"],
+        ["news", "Bool"],
+      ],
+      "Updates",
+    ],
     "bots.sendCustomRequest": [
       0xAA2769ED,
       [
@@ -48882,6 +49962,40 @@ export const schema = Object.freeze({
         ["callback_mode", "flags.15?string"],
       ],
       "User",
+    ],
+    "bots.getProfileWidgetQueryAnswer": [
+      0x85748074,
+      [
+        ["bot", "InputUser"],
+        ["query_type", "WidgetQueryType"],
+        ["data", "bytes"],
+      ],
+      "messages.BotWidgetQueryAnswer",
+    ],
+    "bots.editProfileWidgetData": [
+      0x35FF9572,
+      [
+        ["flags", "#"],
+        ["cache_time", "flags.0?int"],
+        ["public_data", "string"],
+      ],
+      "Bool",
+    ],
+    "bots.editProfileWidgetChatData": [
+      0xFCC22359,
+      [
+        ["user_id", "InputUser"],
+        ["chat_data", "string"],
+      ],
+      "Bool",
+    ],
+    "bots.getProfileWidgetPublicData": [
+      0x72A0D773,
+      [
+        ["bot", "InputUser"],
+        ["hash", "long"],
+      ],
+      "messages.WidgetPublicData",
     ],
     "payments.getPaymentForm": [
       0x37148DBB,
@@ -49633,6 +50747,24 @@ export const schema = Object.freeze({
         ["offer_msg_id", "int"],
       ],
       "payments.StarGiftOnchainOfferTx",
+    ],
+    "payments.getResaleStarGiftsMerged": [
+      0x6D2DF2AD,
+      [
+        ["flags", "#"],
+        ["sort_by_price", "flags.1?true"],
+        ["sort_by_num", "flags.2?true"],
+        ["sort_desc", "flags.4?true"],
+        ["stars_only", "flags.5?true"],
+        ["ton_only", "flags.6?true"],
+        ["attributes_hash", "flags.0?long"],
+        ["gift_ids", "Vector<long>"],
+        ["attributes", "flags.3?Vector<StarGiftAttributeId>"],
+        ["query", "flags.7?string"],
+        ["offset", "string"],
+        ["limit", "int"],
+      ],
+      "payments.ResaleStarGifts",
     ],
     "stickers.createStickerSet": [
       0x9021AB67,
@@ -51227,6 +52359,155 @@ export const schema = Object.freeze({
       ],
       "wallet.Card",
     ],
+    "wallet.getStakingInfo": [
+      0xA75D90FB,
+      [],
+      "wallet.StakingInfo",
+    ],
+    "wallet.stake": [
+      0x321D6B4F,
+      [
+        ["flags", "#"],
+        ["stake_all", "flags.0?true"],
+        ["amount", "long"],
+      ],
+      "wallet.StakingPrepared",
+    ],
+    "wallet.unstake": [
+      0xF46F432C,
+      [
+        ["flags", "#"],
+        ["withdraw_all", "flags.0?true"],
+        ["amount", "long"],
+      ],
+      "wallet.StakingPrepared",
+    ],
+    "feed.getFeed": [
+      0x9BE28F71,
+      [
+        ["flags", "#"],
+        ["offset_to_max_read", "flags.3?true"],
+        ["filter_id", "int"],
+        ["settings", "flags.4?FeedSourcesSettings"],
+        ["offset_position", "flags.0?FeedPosition"],
+        ["add_offset", "int"],
+        ["limit", "int"],
+        ["max_position", "flags.1?FeedPosition"],
+        ["min_position", "flags.2?FeedPosition"],
+        ["hash", "long"],
+      ],
+      "feed.FeedMessages",
+    ],
+    "feed.readFeed": [
+      0xB436C1FF,
+      [
+        ["filter_id", "int"],
+        ["max_position", "FeedPosition"],
+      ],
+      "Updates",
+    ],
+    "feed.getForYou": [
+      0x33B8E5EB,
+      [
+        ["flags", "#"],
+        ["refresh", "flags.1?true"],
+        ["query", "flags.0?string"],
+        ["limit", "int"],
+      ],
+      "feed.ForYouFeed",
+    ],
+    "feed.getInterestCategories": [
+      0xBA7A1DBA,
+      [
+        ["hash", "long"],
+      ],
+      "feed.InterestCategories",
+    ],
+    "feed.setInterestCategories": [
+      0x9F2958DC,
+      [
+        ["category_ids", "Vector<int>"],
+      ],
+      "Bool",
+    ],
+    "feed.likePost": [
+      0x1B4B627E,
+      [
+        ["peer", "InputPeer"],
+        ["msg_id", "int"],
+      ],
+      "Bool",
+    ],
+    "feed.dislikePost": [
+      0x4D70175C,
+      [
+        ["peer", "InputPeer"],
+        ["msg_id", "int"],
+      ],
+      "Bool",
+    ],
+    "feed.getSponsoredMessages": [
+      0x87AF16D4,
+      [
+        ["flags", "#"],
+        ["for_you", "flags.0?true"],
+      ],
+      "messages.SponsoredMessages",
+    ],
+    "feed.getSettings": [
+      0xC840BDC7,
+      [],
+      "FeedSettings",
+    ],
+    "feed.setSelectedTab": [
+      0xFC22DBD8,
+      [
+        ["open_added", "Bool"],
+      ],
+      "FeedSettings",
+    ],
+    "feed.setExpandedView": [
+      0xD09BF9B7,
+      [
+        ["expanded_view", "Bool"],
+      ],
+      "FeedSettings",
+    ],
+    "feed.setForYouSettings": [
+      0xDE270467,
+      [
+        ["flags", "#"],
+        ["translate_to_lang", "flags.0?string"],
+        ["do_not_translate_langs", "flags.1?Vector<string>"],
+      ],
+      "FeedSettings",
+    ],
+    "feed.translatePosts": [
+      0xE6D7795E,
+      [
+        ["posts", "Vector<InputFeedPost>"],
+        ["to_lang", "string"],
+      ],
+      "messages.TranslatedText",
+    ],
+    "feed.getHiddenChannels": [
+      0xED7BF82B,
+      [
+        ["flags", "#"],
+        ["query", "flags.0?string"],
+        ["offset", "string"],
+        ["limit", "int"],
+      ],
+      "feed.HiddenChannels",
+    ],
+    "feed.setChannelHidden": [
+      0x1E9646F1,
+      [
+        ["channel", "InputChannel"],
+        ["hidden", "Bool"],
+      ],
+      "Bool",
+    ],
   },
   identifierToName: {
     [0x3FEDD339]: "true",
@@ -51468,7 +52749,7 @@ export const schema = Object.freeze({
     [0xF5DDD6E7]: "inputReportReasonFake",
     [0x0A8EB2BE]: "inputReportReasonIllegalDrugs",
     [0x9EC7863D]: "inputReportReasonPersonalDetails",
-    [0xB90C2AFD]: "userFull",
+    [0x12C774AD]: "userFull",
     [0x145ADE0B]: "contact",
     [0xC13E3C50]: "importedContact",
     [0x16D9703B]: "contactStatus",
@@ -51530,7 +52811,7 @@ export const schema = Object.freeze({
     [0x2F2F21BF]: "updateReadHistoryOutbox",
     [0x7F891213]: "updateWebPage",
     [0xF8227181]: "updateReadMessagesContents",
-    [0x0F4E4E5A]: "updateChannelTooLong",
+    [0x97926E24]: "updateChannelTooLong",
     [0x635B4C09]: "updateChannel",
     [0x62BA04D9]: "updateNewChannelMessage",
     [0x922E6E10]: "updateReadChannelInbox",
@@ -51682,6 +52963,12 @@ export const schema = Object.freeze({
     [0xFA89BEF7]: "updateBotWidgetCopyQuery",
     [0xBBB078DD]: "updateMessageWidgetData",
     [0x734C2E7B]: "updateTranscribedAudioFile",
+    [0xA9E0F526]: "updateBotProfileWidgetQuery",
+    [0xE8C61AA8]: "updateBotProfileWidgetData",
+    [0x8ECBFBED]: "updateBotProfileWidget",
+    [0x74585FB1]: "updateReadFeed",
+    [0xC5ADBAC5]: "updateSimBindState",
+    [0xB61725AE]: "updateForYouSettings",
     [0xA56C2A3E]: "updates.state",
     [0x5D75A138]: "updates.differenceEmpty",
     [0xB78FCA40]: "updates.difference",
@@ -52429,7 +53716,7 @@ export const schema = Object.freeze({
     [0xE011E1C4]: "account.chatThemesNotModified",
     [0xBE098173]: "account.chatThemes",
     [0x7DBF8673]: "sponsoredMessage",
-    [0xFFDA656D]: "messages.sponsoredMessages",
+    [0x9AA4CE9F]: "messages.sponsoredMessages",
     [0x1839490F]: "messages.sponsoredMessagesEmpty",
     [0xC9B0539F]: "searchResultsCalendarPeriod",
     [0x147EE23C]: "messages.searchResultsCalendar",
@@ -52849,7 +54136,7 @@ export const schema = Object.freeze({
     [0x78FBF3A8]: "starGiftAttributeRarityEpic",
     [0xCEF7E7A8]: "starGiftAttributeRarityLegendary",
     [0x4FDD3430]: "keyboardButtonStyle",
-    [0x402B4495]: "inputMessageReadMetric",
+    [0xEA8FC40D]: "inputMessageReadMetric",
     [0x3C60B621]: "bots.exportedBotToken",
     [0xF13BBCD7]: "bots.requestedButton",
     [0x90D7ADFA]: "messages.composedMessageWithAI",
@@ -52932,6 +54219,7 @@ export const schema = Object.freeze({
     [0x54E70C31]: "walletTransactionPeerChannel",
     [0xF4729499]: "walletTransactionPeerTelegramGift",
     [0x4AF4AFF8]: "walletTransactionPeerOnchainGift",
+    [0x9F7783F7]: "walletTransactionPeerStaking",
     [0x952DC143]: "walletTransaction",
     [0x4322D5A5]: "wallet.transactions",
     [0xE6D0EF01]: "wallet.secretPhraseParts",
@@ -52988,7 +54276,35 @@ export const schema = Object.freeze({
     [0xFE5681CF]: "payments.starGiftOnchainOfferTx",
     [0xA82101F0]: "inputAiComposeStyle",
     [0x00C16F15]: "transcriptionModel",
+    [0x7C1A8022]: "botProfileWidget",
+    [0x5059DC73]: "feedPosition",
+    [0xC7A196E2]: "feed.feedMessagesNotModified",
+    [0xB5704D14]: "feed.feedMessages",
+    [0x7E73B3A5]: "feedItemMessage",
+    [0x652F4C71]: "feedItemMessageGroup",
+    [0x6BE7187B]: "feedItemInterestCategories",
+    [0xBEA16EBD]: "feed.forYouFeed",
+    [0x6C4666E3]: "feed.interestCategory",
+    [0x79CF2195]: "feed.interestCategoriesNotModified",
+    [0xECB62FA0]: "feed.interestCategories",
+    [0x6F89170E]: "inputFeedEvent",
+    [0x1736AECE]: "voipModel",
+    [0xD90A0D4A]: "walletStakingInfo",
+    [0x3EA23FAF]: "walletStakingPrepared",
+    [0x55B9ED3B]: "walletStakingActionDeposit",
+    [0x0F18BD73]: "walletStakingActionWithdraw",
+    [0x34E46CA8]: "walletStakingActionWithdrawPending",
+    [0xAA73CFFF]: "inputSimInfo",
+    [0x24ECE61C]: "inputSimBindDiagnosticSubscription",
+    [0xCA57B6F6]: "inputSimBindDiagnosticEvent",
+    [0x0EA80490]: "account.simBindState",
+    [0x13E71CBC]: "feedSourcesSettings",
+    [0x721251FE]: "feedSettings",
+    [0x86083459]: "inputFeedPost",
+    [0xEBBCCFCE]: "inputFeedPostText",
+    [0xB1E5B0C4]: "feed.hiddenChannel",
+    [0x0A5C48FA]: "feed.hiddenChannels",
   },
 }) as unknown as Schema;
 
-export const LAYER = 234;
+export const LAYER = 238;
