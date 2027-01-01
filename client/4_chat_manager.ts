@@ -23,7 +23,7 @@ import { InputError } from "../0_errors.ts";
 import { Api } from "../2_tl.ts";
 import { type AvailableReactions, availableReactionsToTlObject, chatAdministratorRightsToTlObject, type ChatJoinResult, type ChatP, type ChatPChannel, type ChatPPrivate, constructChatJoinResult, constructChatMemberUpdated, constructChatP, constructFailedInvitation, constructInviteLink, constructJoinRequest, constructJoinRequest2, constructNotificationSettings, constructRecentActionsEntry, constructResolvedInviteLink, type FailedInvitation, type InviteLink, type JoinRequest, type NotificationSettings, notificationSoundToTlObject, type RecentActionsEntry, reportReasonToTlObject, type ResolvedInviteLink, type SlowModeDuration, slowModeDurationToSeconds } from "../3_types.ts";
 import { chatMemberRightsToTlObject, type FileSource, type ID, type ReportReason, type Update } from "../3_types.ts";
-import type { _BusinessConnectionIdCommon, _ReplyMarkupCommon, _SendCommon, _SpoilCommon, AddChatMemberParams, ApproveJoinRequestsParams, BanChatMemberParams, BoostChatParams, CreateInviteLinkParams, DeclineJoinRequestsParams, EnableSignaturesParams, GetAdministeredChatsParams, GetCreatedInviteLinksParams, GetJoinRequestsParams, GetRecentActionsParams, MarkAllMentionsAsReadParams, PromoteChatMemberParams, ReportChatParams, SetChatMemberRightsParams, SetChatMemberTagParams, SetChatPhotoParams, SetNotificationSettingsParams } from "./0_params.ts";
+import type { _BusinessConnectionIdCommon, _ReplyMarkupCommon, _SendCommon, _SpoilCommon, AddChatMemberParams, ApproveJoinRequestsParams, BanChatMemberParams, BoostChatParams, CreateInviteLinkParams, DeclineJoinRequestsParams, EnableSignaturesParams, GetAdministeredChatsParams, GetCreatedInviteLinksParams, GetJoinRequestsParams, GetRecentActionsParams, MarkAllMentionsAsReadParams, MarkAllReactionsAsReadParams, PromoteChatMemberParams, ReportChatParams, SetChatMemberRightsParams, SetChatMemberTagParams, SetChatPhotoParams, SetNotificationSettingsParams } from "./0_params.ts";
 import { checkPassword } from "./0_password.ts";
 import type { UpdateProcessor } from "./0_update_processor.ts";
 import { canBeInputChannel, canBeInputUser, getLimit, toInputChannel, toInputUser } from "./0_utilities.ts";
@@ -608,6 +608,13 @@ export class ChatManager implements UpdateProcessor<ChatManagerUpdate, true> {
     const peer = await this.#c.getInputPeer(chatId);
     const top_msg_id = params?.topicId;
     await this.#c.invoke({ _: "messages.readMentions", peer, top_msg_id });
+  }
+
+  async markAllReactionsAsRead(chatId: ID, params?: MarkAllReactionsAsReadParams) {
+    this.#c.storage.assertUser("markAllReactionsAsRead");
+    const peer = await this.#c.getInputPeer(chatId);
+    const top_msg_id = params?.topicId;
+    await this.#c.invoke({ _: "messages.readReactions", peer, top_msg_id });
   }
 
   async getAdministeredChats(params?: GetAdministeredChatsParams): Promise<ChatP[]> {

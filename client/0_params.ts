@@ -1267,6 +1267,11 @@ export interface MarkAllMentionsAsReadParams {
   topicId?: number;
 }
 
+export interface MarkAllReactionsAsReadParams {
+  /** If specified, only reactions in that topic will be marked as read. */
+  topicId?: number;
+}
+
 export interface GetPollVotersParams {
   /** The index of an option. If specified, only voters of that option will be returned. */
   optionIndex?: number;
