@@ -29,8 +29,10 @@ export class TLReader {
   protected _buffer: Uint8Array;
   #view: DataView;
   #offset = 0;
+  #copyBytes: boolean;
 
-  constructor(buffer: Uint8Array) {
+  constructor(buffer: Uint8Array, copyBytes = true) {
+    this.#copyBytes = copyBytes;
     this._buffer = buffer;
     this.#view = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength);
   }
@@ -123,7 +125,8 @@ export class TLReader {
   }
 
   readBytes(): Uint8Array<ArrayBuffer> {
-    return this.#readBytesView().slice();
+    const bytes = this.#readBytesView();
+    return !this.#copyBytes && bytes.buffer instanceof ArrayBuffer ? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength) : bytes.slice();
   }
 
   #readBytesView(): Uint8Array<ArrayBufferLike> {

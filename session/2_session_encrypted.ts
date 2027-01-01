@@ -21,7 +21,7 @@
 import { assertEquals, concat, delay, ige256Decrypt, ige256Encrypt, initTgCrypto, LruCache, SECOND } from "../0_deps.ts";
 import { ConnectionError, TransportError } from "../0_errors.ts";
 import { drop, getLogger, getRandomId, gunzip, gzip, intFromBytes, type Logger, type MaybePromise, mod, sha1, sha256, toUnixTimestamp } from "../1_utilities.ts";
-import { deserializeMessage, type message, type msg_container, Mtproto, repr, TLReader, TLWriter, writeMessage, X } from "../2_tl.ts";
+import { deserializeMessage, getMessageLength, type message, type msg_container, Mtproto, repr, TLReader, TLWriter, writeMessage, X } from "../2_tl.ts";
 import type { DC } from "../3_transport.ts";
 import { AbortableLoop } from "../client/0_abortable_loop.ts";
 import { SessionError } from "./0_session_error.ts";
@@ -245,16 +245,18 @@ export class SessionEncrypted extends Session implements Session {
   }
 
   async #encryptMessage(message: message) {
-    const payloadWriter = new TLWriter();
-
+    const payloadLength = 16 + getMessageLength(message);
+    const paddingLength = mod(-(payloadLength + 12), 16) + 12;
+    const payloadWriter = new TLWriter(32 + payloadLength + paddingLength);
+    payloadWriter.write(this.#authKey.subarray(88, 120));
     payloadWriter.writeInt64(this.state.serverSalt);
     payloadWriter.writeInt64(this.#id);
     writeMessage(payloadWriter, message);
-    payloadWriter.write(new Uint8Array(mod(-(payloadWriter.length + 12), 16) + 12));
+    payloadWriter.write(new Uint8Array(paddingLength));
 
-    const payload = payloadWriter.buffer;
+    const payload = payloadWriter.buffer.subarray(32);
 
-    const messageKey = (await sha256(concat([this.#authKey.subarray(88, 120), payload]))).subarray(8, 24);
+    const messageKey = (await sha256(payloadWriter.buffer)).subarray(8, 24);
 
     const [a, b] = await Promise.all([
       sha256(concat([messageKey, this.#authKey.subarray(0, 36)])),
@@ -264,7 +266,7 @@ export class SessionEncrypted extends Session implements Session {
     const aesKey = concat([a.subarray(0, 8), b.subarray(8, 24), a.subarray(24, 32)]);
     const aesIV = concat([b.subarray(0, 8), a.subarray(8, 24), b.subarray(24, 32)]);
 
-    const messageWriter = new TLWriter();
+    const messageWriter = new TLWriter(24 + payload.byteLength);
 
     messageWriter.writeInt64(this.#authKeyId);
     messageWriter.write(messageKey);

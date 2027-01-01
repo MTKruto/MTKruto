@@ -25,12 +25,14 @@ import type { Schema } from "./0_types.ts";
 import { encodeText } from "../1_utilities.ts";
 
 export class TLWriter {
-  protected _buffer: Uint8Array<ArrayBuffer> = new Uint8Array(256);
-  #view = new DataView(this._buffer.buffer);
+  protected _buffer: Uint8Array<ArrayBuffer>;
+  #view: DataView;
   #length = 0;
   #path = new Array<string>();
 
-  constructor() {
+  constructor(capacity = 256) {
+    this._buffer = new Uint8Array(capacity);
+    this.#view = new DataView(this._buffer.buffer);
   }
 
   get length(): number {

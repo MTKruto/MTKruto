@@ -20,7 +20,7 @@
 
 import { concat, delay, ige256Encrypt, SECOND } from "../0_deps.ts";
 import { drop, fromUnixTimestamp, getLogger, getRandomId, intFromBytes, type Logger, type MaybePromise, mod, sha1, toUnixTimestamp } from "../1_utilities.ts";
-import { Api, type message, Mtproto, TLWriter, writeMessage, X } from "../2_tl.ts";
+import { Api, type message, Mtproto, TLReader, TLWriter, writeMessage, X } from "../2_tl.ts";
 import type { DC } from "../3_transport.ts";
 import { APP_VERSION, DEVICE_MODEL, LANG_CODE, LANG_PACK, SYSTEM_LANG_CODE, SYSTEM_VERSION, TEMPORARY_AUTH_KEY_TTL } from "../4_constants.ts";
 import { ConnectionError, ConnectionNotInited, constructTelegramError, InputError, RetryError, type TransportError } from "../4_errors.ts";
@@ -419,7 +419,7 @@ export class ClientEncrypted extends ClientAbstract {
     if (sentRequest) {
       let type: Api.DeserializedType;
       try {
-        type = Api.deserializeType(Api.mustGetReturnType(sentRequest.call._), body, true);
+        type = Api.deserializeType(Api.mustGetReturnType(sentRequest.call._), new TLReader(body, sentRequest.call._ !== "upload.getFile"), true);
         this.#L.in(type);
         this.#L.debug("received rpc_result", repr(type));
         sentRequest.promiseWithResolvers.resolve(type);

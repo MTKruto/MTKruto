@@ -449,28 +449,37 @@ export class FileManager {
     const requestController = new AbortController();
     const abortRequests = () => requestController.abort(signal?.reason);
     signal?.addEventListener("abort", abortRequests, { once: true });
+    let nextPart = 0, activeRequests = 0, stopped = false;
     const downloadPart = (offset: bigint, part: number) => {
       return this.#downloadPart(location, offset, limit, dc, requestController.signal, id, part).then(
         (value) => ({ status: "fulfilled" as const, value }),
         (reason: unknown) => ({ status: "rejected" as const, reason }),
-      );
+      ).then((result) => {
+        --activeRequests;
+        stopped ||= result.status === "rejected" || !Api.is("upload.file", result.value) || result.value.bytes.byteLength < limit;
+        fillRequests();
+        return result;
+      });
     };
-    const requests = Array.from({ length: requestCount }, (_, i) => downloadPart(offset + BigInt(i * limit), part + i));
-    let requestIndex = 0;
+    const requests = new Array<ReturnType<typeof downloadPart>>();
+    const fillRequests = (): void => {
+      while (!stopped && !requestController.signal.aborted && activeRequests < requestCount && nextPart < part + requestCount * 2) {
+        ++activeRequests;
+        requests.push(downloadPart(offset + BigInt((nextPart - part) * limit), nextPart++));
+      }
+    };
 
     try {
       let finished = false;
       while (true) {
         signal?.throwIfAborted();
-        const request = await requests[requestIndex];
+        fillRequests();
+        const request = await requests[0];
+        requests.shift();
         if (request.status === "rejected") {
           throw request.reason;
         }
         const result = request.value;
-        if (Api.is("upload.file", result) && result.bytes.byteLength === limit) {
-          requests[requestIndex] = downloadPart(offset + BigInt(requestCount * limit), part + requestCount);
-        }
-        requestIndex = (requestIndex + 1) % requestCount;
         signal?.throwIfAborted();
 
         if (Api.is("upload.file", result)) {

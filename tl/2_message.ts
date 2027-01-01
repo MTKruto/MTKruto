@@ -40,10 +40,14 @@ export function writeMessage(writer: TLWriter, message: message) {
   }
 }
 
+export function getMessageLength(message: message): number {
+  return 16 + (message.body instanceof Uint8Array ? message.body.byteLength : getMsgContainerLength(message.body));
+}
+
 function getMsgContainerLength(msgContainer: msg_container): number {
   let length = 8;
   for (const message of msgContainer.messages) {
-    length += 16 + (message.body instanceof Uint8Array ? message.body.byteLength : getMsgContainerLength(message.body));
+    length += getMessageLength(message);
   }
   return length;
 }
