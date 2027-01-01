@@ -664,6 +664,16 @@ export class ClientDispatcher<C extends Context = Context> extends Composer<C> i
   }
 
   /**
+   * Get the default message TTL. User-only.
+   *
+   * @method ac
+   * @returns The default message TTL.
+   */
+  async getDefaultMessageTtl(): Promise<number> {
+    return await this.#dispatch("getDefaultMessageTtl");
+  }
+
+  /**
    * Get gift privacy setting. User-only.
    *
    * @method ac

@@ -372,6 +372,14 @@ export abstract class ClientGeneric {
   abstract getCountryCode(): Promise<string>;
 
   /**
+   * Get the default message TTL. User-only.
+   *
+   * @method ac
+   * @returns The default message TTL.
+   */
+  abstract getDefaultMessageTtl(): Promise<number>;
+
+  /**
    * Get gift privacy setting. User-only.
    *
    * @method ac
