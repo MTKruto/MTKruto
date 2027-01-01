@@ -808,6 +808,12 @@ export class AccountManager implements UpdateProcessor<AccountManagerUpdate, fal
     await this.#c.invoke({ _: "messages.setDefaultHistoryTTL", period });
   }
 
+  async getDefaultMessageTtl(): Promise<number> {
+    this.#c.storage.assertUser("getDefaultMessageTtl");
+    const result = await this.#c.invoke({ _: "messages.getDefaultHistoryTTL" });
+    return result.period;
+  }
+
   async setBusinessIntro(title: string, description: string, params?: SetBusinessIntroParams) {
     this.#c.storage.assertUser("setBusinessIntro");
     let sticker: Api.inputDocument | undefined;

@@ -1774,6 +1774,16 @@ export class Client<C extends Context = Context> extends Composer<C> implements 
   }
 
   /**
+   * Get the default message TTL. User-only.
+   *
+   * @method ac
+   * @returns The default message TTL.
+   */
+  async getDefaultMessageTtl(): Promise<number> {
+    return await this.#accountManager.getDefaultMessageTtl();
+  }
+
+  /**
    * Get gift privacy setting. User-only.
    *
    * @method ac
