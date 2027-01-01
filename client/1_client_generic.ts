@@ -3104,6 +3104,14 @@ export abstract class ClientGeneric {
   abstract getStory(chatId: ID, storyId: number): Promise<Story | null>;
 
   /**
+   * Hide stories from a chat. User-only.
+   *
+   * @method st
+   * @param chatId The identifier of the chat.
+   */
+  abstract hideStories(chatId: ID): Promise<void>;
+
+  /**
    * Remove multiple stories from highlights. User-only.
    *
    * @method st
@@ -3138,6 +3146,14 @@ export abstract class ClientGeneric {
    * @param storyId The identifier of the story to report.
    */
   abstract reportStory(chatId: ID, storyId: number, params?: ReportStoryParams): Promise<ReportResult>;
+
+  /**
+   * Show stories from a chat. User-only.
+   *
+   * @method st
+   * @param chatId The identifier of the chat.
+   */
+  abstract showStories(chatId: ID): Promise<void>;
 
   //
   // ========================= STORY ALBUMS ========================= //

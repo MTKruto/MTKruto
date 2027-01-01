@@ -4003,6 +4003,16 @@ export class ClientDispatcher<C extends Context = Context> extends Composer<C> i
   }
 
   /**
+   * Hide stories from a chat. User-only.
+   *
+   * @method st
+   * @param chatId The identifier of the chat.
+   */
+  async hideStories(chatId: ID): Promise<void> {
+    return await this.#dispatch("hideStories", chatId);
+  }
+
+  /**
    * Remove multiple stories from highlights. User-only.
    *
    * @method st
@@ -4044,6 +4054,16 @@ export class ClientDispatcher<C extends Context = Context> extends Composer<C> i
    */
   async reportStory(chatId: ID, storyId: number, params?: ReportStoryParams): Promise<ReportResult> {
     return await this.#dispatch("reportStory", chatId, storyId, params);
+  }
+
+  /**
+   * Show stories from a chat. User-only.
+   *
+   * @method st
+   * @param chatId The identifier of the chat.
+   */
+  async showStories(chatId: ID): Promise<void> {
+    return await this.#dispatch("showStories", chatId);
   }
 
   //
