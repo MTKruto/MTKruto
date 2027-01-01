@@ -330,4 +330,20 @@ export class StoryManager implements UpdateProcessor<StoryManagerUpdate> {
     this.#c.storage.assertUser("reportStories");
     return await this.#reportStories(chatId, storyIds, params);
   }
+
+  async #setStoriesHidden(chatId: ID, isHidden: boolean) {
+    const peer = await this.#c.getInputPeer(chatId);
+    const hidden = isHidden;
+    await this.#c.invoke({ _: "stories.togglePeerStoriesHidden", peer, hidden });
+  }
+
+  async hideStories(chatId: ID) {
+    this.#c.storage.assertUser("hideStories");
+    await this.#setStoriesHidden(chatId, true);
+  }
+
+  async showStories(chatId: ID) {
+    this.#c.storage.assertUser("showStories");
+    await this.#setStoriesHidden(chatId, false);
+  }
 }
