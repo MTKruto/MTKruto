@@ -18,10 +18,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { CTR, MaybePromise } from "../1_utilities.ts";
+import type { Ctr256, MaybePromise } from "../1_utilities.ts";
 
 export abstract class Transport {
-  protected obfuscationParameters: { encryptionCTR: CTR; decryptionCTR: CTR } | null = null;
+  protected obfuscationParameters: { encryptionCTR: Ctr256; decryptionCTR: Ctr256 } | null = null;
 
   protected async encrypt(buffer: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
     if (this.obfuscationParameters) {

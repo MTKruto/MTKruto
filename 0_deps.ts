@@ -97,16 +97,16 @@ export async function ige256EncryptAsync(data: Uint8Array, key: Uint8Array, iv: 
   return await (ige256EncryptAsync_ ?? ige256Encrypt_)(data, key, iv);
 }
 
-export function setIge256Decrypt(ige256Decrypt: Ige256) {
-  ige256Decrypt_ = ige256Decrypt;
+export function setIge256Decrypt(ige256Decrypt: Ige256 | undefined) {
+  ige256Decrypt_ = ige256Decrypt ?? defaultIge256Decrypt;
 }
 
 export function setIge256DecryptAsync(ige256Decrypt: Ige256Async | undefined) {
   ige256DecryptAsync_ = ige256Decrypt;
 }
 
-export function setIge256Encrypt(ige256Encrypt: Ige256) {
-  ige256Encrypt_ = ige256Encrypt;
+export function setIge256Encrypt(ige256Encrypt: Ige256 | undefined) {
+  ige256Encrypt_ = ige256Encrypt ?? defaultIge256Encrypt;
 }
 
 export function setIge256EncryptAsync(ige256Encrypt: Ige256Async | undefined) {

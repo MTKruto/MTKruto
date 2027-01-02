@@ -18,10 +18,26 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export async function sha256(payload: Uint8Array<ArrayBuffer>) {
-  return new Uint8Array(await crypto.subtle.digest("SHA-256", payload));
+export type Hash = (payload: Uint8Array<ArrayBuffer>) => Uint8Array<ArrayBuffer> | Promise<Uint8Array<ArrayBuffer>>;
+
+const defaultSha256: Hash = async (payload) => new Uint8Array(await crypto.subtle.digest("SHA-256", payload));
+const defaultSha1: Hash = async (payload) => new Uint8Array(await crypto.subtle.digest("SHA-1", payload));
+
+let sha256_: Hash = defaultSha256;
+let sha1_: Hash = defaultSha1;
+
+export async function sha256(payload: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
+  return await sha256_(payload);
 }
 
-export async function sha1(payload: Uint8Array<ArrayBuffer>) {
-  return new Uint8Array(await crypto.subtle.digest("SHA-1", payload));
+export async function sha1(payload: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
+  return await sha1_(payload);
+}
+
+export function setSha256(sha256: Hash | undefined) {
+  sha256_ = sha256 ?? defaultSha256;
+}
+
+export function setSha1(sha1: Hash | undefined) {
+  sha1_ = sha1 ?? defaultSha1;
 }

@@ -19,6 +19,7 @@
  */
 
 import { Mutex } from "./0_mutex.ts";
+import type { MaybePromise } from "./0_types.ts";
 
 export class CTR {
   #key: CryptoKey;
@@ -85,7 +86,7 @@ export class CTR {
   }
 }
 
-export async function hmacSha256(data: Uint8Array<ArrayBuffer>, secret: Uint8Array<ArrayBuffer>) {
+async function defaultHmacSha256(data: Uint8Array<ArrayBuffer>, secret: Uint8Array<ArrayBuffer>) {
   const key = await crypto.subtle.importKey(
     "raw",
     secret,
@@ -94,4 +95,49 @@ export async function hmacSha256(data: Uint8Array<ArrayBuffer>, secret: Uint8Arr
     ["sign"],
   );
   return new Uint8Array(await crypto.subtle.sign("HMAC", key, data));
+}
+
+export interface Ctr256 {
+  call(data: Uint8Array<ArrayBuffer>): MaybePromise<Uint8Array<ArrayBuffer>>;
+}
+
+export type Ctr256Factory = (key: Uint8Array<ArrayBuffer>, iv: Uint8Array<ArrayBuffer>) => MaybePromise<Ctr256>;
+export type HmacSha256 = (data: Uint8Array<ArrayBuffer>, secret: Uint8Array<ArrayBuffer>) => MaybePromise<Uint8Array<ArrayBuffer>>;
+
+export type Pbkdf2 = (password: Uint8Array<ArrayBuffer>, salt: Uint8Array<ArrayBuffer>, iterations: number) => MaybePromise<Uint8Array<ArrayBuffer>>;
+
+const defaultCtr256Factory: Ctr256Factory = async (key, iv) => new CTR(await CTR.importKey(key), iv);
+
+async function defaultPbkdf2(password: Uint8Array<ArrayBuffer>, salt: Uint8Array<ArrayBuffer>, iterations: number): Promise<Uint8Array<ArrayBuffer>> {
+  const key = await crypto.subtle.importKey("raw", password, "PBKDF2", false, ["deriveBits"]);
+  const buffer = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-512" }, key, 512);
+  return new Uint8Array(buffer);
+}
+
+let ctr256Factory_: Ctr256Factory = defaultCtr256Factory;
+let hmacSha256_: HmacSha256 = defaultHmacSha256;
+let pbkdf2_: Pbkdf2 = defaultPbkdf2;
+
+export async function createCtr256(key: Uint8Array<ArrayBuffer>, iv: Uint8Array<ArrayBuffer>): Promise<Ctr256> {
+  return await ctr256Factory_(key, iv);
+}
+
+export async function hmacSha256(data: Uint8Array<ArrayBuffer>, secret: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
+  return await hmacSha256_(data, secret);
+}
+
+export async function pbkdf2(password: Uint8Array<ArrayBuffer>, salt: Uint8Array<ArrayBuffer>, iterations: number): Promise<Uint8Array<ArrayBuffer>> {
+  return await pbkdf2_(password, salt, iterations);
+}
+
+export function setCtr256Factory(factory: Ctr256Factory | undefined) {
+  ctr256Factory_ = factory ?? defaultCtr256Factory;
+}
+
+export function setHmacSha256(hmacSha256: HmacSha256 | undefined) {
+  hmacSha256_ = hmacSha256 ?? defaultHmacSha256;
+}
+
+export function setPbkdf2(pbkdf2: Pbkdf2 | undefined) {
+  pbkdf2_ = pbkdf2 ?? defaultPbkdf2;
 }

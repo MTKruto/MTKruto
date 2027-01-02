@@ -18,7 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export { getColorFromPeerId, getColorName, getRandomId, type LoggingProvider, setLogFilter, setLoggingProvider, setLogVerbosity } from "./1_utilities.ts";
+export { type Ctr256, type Ctr256Factory, getColorFromPeerId, getColorName, getRandomId, type Hash, type HmacSha256, type LoggingProvider, type Pbkdf2, setCtr256Factory, setHmacSha256, setLogFilter, setLoggingProvider, setLogVerbosity, setPbkdf2, setSha1, setSha256 } from "./1_utilities.ts";
 export { type Ige256, type Ige256Async, setIge256Decrypt, setIge256DecryptAsync, setIge256Encrypt, setIge256EncryptAsync } from "./0_deps.ts";
 export { checkPassword } from "./client/0_password.ts";
 

@@ -19,7 +19,7 @@
  */
 
 import { concat } from "../0_deps.ts";
-import { CTR, intToBytes, sha256 } from "../1_utilities.ts";
+import { createCtr256, intToBytes, sha256 } from "../1_utilities.ts";
 import type { Connection } from "../2_connection.ts";
 
 export interface GetObfuscationParametersParams {
@@ -66,8 +66,7 @@ export async function getObfuscationParameters(protocol: number, connection: Con
     encryptKey = await sha256(concat([encryptKey, secret]));
   }
 
-  const importedEncryptedKey = await CTR.importKey(encryptKey);
-  const encryptionCTR = new CTR(importedEncryptedKey, encryptIv);
+  const encryptionCTR = await createCtr256(encryptKey, encryptIv);
 
   const encryptedInit = await encryptionCTR.call(init);
 
@@ -78,8 +77,7 @@ export async function getObfuscationParameters(protocol: number, connection: Con
     decryptKey = await sha256(concat([decryptKey, secret]));
   }
 
-  const importedDecryptKey = await CTR.importKey(decryptKey);
-  const decryptionCTR = new CTR(importedDecryptKey, decryptIv);
+  const decryptionCTR = await createCtr256(decryptKey, decryptIv);
 
   await connection.write(concat([init.subarray(0, 56), encryptedInit.subarray(56, 56 + 8)]));
 
