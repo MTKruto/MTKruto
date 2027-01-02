@@ -74,22 +74,41 @@ import { ige256Decrypt as defaultIge256Decrypt, ige256Encrypt as defaultIge256En
 export { init as initTgCrypto } from "jsr:@roj/tgcrypto@1.0.4";
 
 export type Ige256 = (data: Uint8Array, key: Uint8Array, iv: Uint8Array) => Uint8Array<ArrayBuffer>;
+export type Ige256Async = (data: Uint8Array, key: Uint8Array, iv: Uint8Array) => Promise<Uint8Array<ArrayBuffer>>;
 
 let ige256Decrypt_: Ige256 = defaultIge256Decrypt;
 let ige256Encrypt_: Ige256 = defaultIge256Encrypt;
+let ige256DecryptAsync_: Ige256Async | undefined;
+let ige256EncryptAsync_: Ige256Async | undefined;
 
 export function ige256Decrypt(data: Uint8Array, key: Uint8Array, iv: Uint8Array): Uint8Array<ArrayBuffer> {
   return ige256Decrypt_(data, key, iv);
+}
+
+export async function ige256DecryptAsync(data: Uint8Array, key: Uint8Array, iv: Uint8Array): Promise<Uint8Array<ArrayBuffer>> {
+  return await (ige256DecryptAsync_ ?? ige256Decrypt_)(data, key, iv);
 }
 
 export function ige256Encrypt(data: Uint8Array, key: Uint8Array, iv: Uint8Array): Uint8Array<ArrayBuffer> {
   return ige256Encrypt_(data, key, iv);
 }
 
+export async function ige256EncryptAsync(data: Uint8Array, key: Uint8Array, iv: Uint8Array): Promise<Uint8Array<ArrayBuffer>> {
+  return await (ige256EncryptAsync_ ?? ige256Encrypt_)(data, key, iv);
+}
+
 export function setIge256Decrypt(ige256Decrypt: Ige256) {
   ige256Decrypt_ = ige256Decrypt;
 }
 
+export function setIge256DecryptAsync(ige256Decrypt: Ige256Async | undefined) {
+  ige256DecryptAsync_ = ige256Decrypt;
+}
+
 export function setIge256Encrypt(ige256Encrypt: Ige256) {
   ige256Encrypt_ = ige256Encrypt;
+}
+
+export function setIge256EncryptAsync(ige256Encrypt: Ige256Async | undefined) {
+  ige256EncryptAsync_ = ige256Encrypt;
 }

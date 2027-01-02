@@ -18,7 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { assertEquals, concat, delay, ige256Decrypt, ige256Encrypt, initTgCrypto, LruCache, SECOND } from "../0_deps.ts";
+import { assertEquals, concat, delay, ige256DecryptAsync, ige256EncryptAsync, initTgCrypto, LruCache, SECOND } from "../0_deps.ts";
 import { ConnectionError, TransportError } from "../0_errors.ts";
 import { drop, getLogger, getRandomId, gunzip, gzip, intFromBytes, type Logger, type MaybePromise, mod, sha1, sha256, toUnixTimestamp } from "../1_utilities.ts";
 import { deserializeMessage, type message, type msg_container, Mtproto, repr, TLReader, TLWriter, writeMessage, X } from "../2_tl.ts";
@@ -268,7 +268,7 @@ export class SessionEncrypted extends Session implements Session {
 
     messageWriter.writeInt64(this.#authKeyId);
     messageWriter.write(messageKey);
-    messageWriter.write(ige256Encrypt(payload, aesKey, aesIV));
+    messageWriter.write(await ige256EncryptAsync(payload, aesKey, aesIV));
 
     return messageWriter.buffer;
   }
@@ -291,7 +291,7 @@ export class SessionEncrypted extends Session implements Session {
     const aesKey = concat([a.subarray(0, 8), b.subarray(8, 24), a.subarray(24, 32)]);
     const aesIv = concat([b.subarray(0, 8), a.subarray(8, 24), b.subarray(24, 32)]);
 
-    const plainText = ige256Decrypt(reader.buffer, aesKey, aesIv);
+    const plainText = await ige256DecryptAsync(reader.buffer, aesKey, aesIv);
 
     const actualMessageKeyLarge = await sha256(concat([this.#authKey.subarray(96, 128), plainText]));
     const actualMessageKey = actualMessageKeyLarge.subarray(8, 24);
